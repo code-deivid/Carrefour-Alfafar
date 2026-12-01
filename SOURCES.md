@@ -1,0 +1,50 @@
+# Fuentes
+
+Consulta: **1 de diciembre de 2026**. Los enlaces están en `src/data/sources.ts` y `src/data/center.ts`.
+
+## Datos y procedencia
+
+| Dato | Fuente |
+| --- | --- |
+| Dirección, horario por zona, 37 tiendas con sus fichas, 15 servicios, aparcamiento de bicicletas | [cc-carrefour-alfafar.com](https://www.cc-carrefour-alfafar.com/) |
+| Ficha del hipermercado (aparcamiento, «de lunes a sábado») | carrefour.es, copia de Wayback Machine del 16/06/2024 (la web devuelve 403 a consultas automáticas) |
+| Apertura el 30/03/1976, primer hipermercado de la compañía en la Comunitat | [Nota de prensa de Carrefour, 30/03/2016 (PDF)](https://www.carrefour.es/_includes/multimedia/es/npCRFvalencia_tcm5-38408.pdf), leída completa |
+| 2016: 12.200 m² de sala de ventas, 235 colaboradores en Alfafar, más de 5.400 en la Comunitat, 24 desde la llegada a València; 2015: 959 empresas valencianas; tienda temporal en el Mercado de Tapinería (30/03–10/04/2016) con talleres, moda y degustaciones | La misma nota. Son datos **históricos**: en la web llevan siempre su año |
+| Festivos nacionales y autonómicos de 2027 | [BOE-A-2026-21254](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-21254) |
+| Festivos locales de 2027 en Alfafar: 5 de abril y 8 de septiembre | [elperiodic.com](https://www.elperiodic.com/calendario-laboral-2027-comunitat-valenciana-consulta-festivos-locales-municipio_1103642) y calendariohabil.com, coincidentes con el brief |
+| Rótulo Continente | [Valencia Bonita](https://www.valenciabonita.es/2017/10/27/los-origenes-de-los-supermercados-en-valencia/) |
+| Paso a la marca Carrefour en 2000 | [Ara](https://es.ara.cat/economia/empresas/hizo-pryca-nacio-carrefour-gigante-supermercados_1_5900467.html) |
+| Reapertura del 25/02/2025, empleo garantizado a los 300 colaboradores de Alfafar, mural y graves daños de la DANA | [Cadena SER](https://cadenaser.com/comunitat-valenciana/2025/02/25/carrefour-alfafar-reabre-sus-puertas-tras-la-dana-con-una-emotiva-ceremonia-radio-valencia/) |
+| Baterías de 430 kWh y 2.296 paneles (2025) | Sala de prensa de Carrefour e [Interempresas](https://www.interempresas.net/Energia/617245-Carrefour-Alfafar-estrena-el-primer-sistema-de-baterias-en-un-hipermercado-espanol.html) |
+| Posición para el mapa (39.41895, −0.37914) | OpenStreetMap (Nominatim) |
+
+Las categorías de las tiendas son una reagrupación propia de las oficiales.
+
+## Contradicciones y decisiones
+
+- **Domingos y festivos.** El centro dice «todos los días»; la ficha del hipermercado y las de las tiendas, «de lunes a sábado» y algunos festivos; Conforama publica domingos en su web. Se muestran como «Consultar horario especial».
+- **Teléfono.** Se mantiene 963 886 641, que figura en la ficha oficial de Carrefour según el brief. El directorio del centro y la ficha archivada en 2024 muestran 914 908 900.
+- **Autobuses 106, 150, 161 y 260B.** El centro los cita, pero los recorridos actuales de 106, 150 y 161 no pasan por Alfafar según las fuentes consultadas y la 260B figura suprimida. No se publican líneas: se enlaza a la ATMV.
+- **Primer hipermercado.** La SER lo llama el cuarto de España; la nota de Carrefour, el primero de la compañía en la Comunitat. Son compatibles; se usa la segunda.
+- **Fecha en Interempresas.** Cita «25 de febrero de 2024» para la reapertura: errata por 2025.
+- **50.º aniversario.** No se han encontrado actos documentados; solo se indica la fecha.
+- **Servicios de la ficha archivada.** Anteriores a la DANA: excluidos.
+- **Días especiales.** Cobertura hasta el 31/12/2027 (`SCHEDULE_COVERAGE`). Un festivo laboral no equivale a cierre: la apertura comercial se autoriza aparte, por eso se muestra «Consultar horario especial». Las vísperas con posible horario reducido son una precaución propia, no un dato publicado.
+- **24 de junio, 15 de agosto y 11 de octubre de 2027.** No son festivos en Alfafar según las fuentes consultadas. La fila del BOE sobre la sustitución del 15 de agosto no se pudo alinear con seguridad al leerla; las otras dos fuentes la excluyen.
+- **No consultado.** El artículo de ABC sobre los 40 años no fue accesible: solo se usa la nota de prensa. No se localizó el BOP con los festivos locales.
+
+## Recursos gráficos
+
+| Recurso | Autoría y licencia | Cambios |
+| --- | --- | --- |
+| Ortofotos 1956–57, 1998, 2003, 2008 y 2024 | [IGN/SCNE](https://pnoa.ign.es/), CC BY 4.0 «scne.es» (WMS `pnoa-historico`) | Recorte; ajuste tonal en 2024 |
+| [Exterior, 20/03/2020](https://commons.wikimedia.org/wiki/File:Supermarket_lines_in_Alfafar,_Spain.jpg) | Ron Oliver, CC BY-SA 4.0 | Recortada; en portada e imagen para redes, además, cielo retirado y duotono azul (las versiones conservan la licencia) |
+| [L'Albufera, 25/01/2015](https://commons.wikimedia.org/wiki/File:Albufera_Rice_Paddy_2.jpg) | lach_n, CC BY 2.0 | Recortada |
+| Red Hat Display y Red Hat Text | Red Hat, SIL OFL 1.1 | — |
+| Lucide | ISC | — |
+| Logotipo (`public/images/logo.png`) | Marca de Carrefour. Archivo aportado por el promotor del proyecto | Versión sin márgenes transparentes, iconos y loader; forma, color y proporción intactos |
+| Gráfico de paneles | Original de este proyecto | — |
+
+## Logotipo: autorización pendiente
+
+Disponer del archivo **no implica autorización**. El uso del logotipo está pendiente de permiso de Carrefour; si no se concede, hay que retirarlo antes de publicar. No se usan logotipos de Carmila ni de las tiendas. La foto exterior es anterior a la DANA y así se indica.

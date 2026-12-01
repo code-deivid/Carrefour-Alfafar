@@ -1,0 +1,48 @@
+:root {
+  --color-blue: #005aa9;
+  --color-navy: #003b70;
+  --color-red: #e30613;
+  --color-red-dark: #b9000c;
+  --color-white: #fff;
+  --color-sky: #e6f0f9;
+  --color-surface: #f5f7fa;
+  --color-text: #18232e;
+  --color-text-muted: #51606f;
+  --color-border: #d3dde7;
+
+  // Texto y líneas sobre fondos azules.
+  --color-on-blue: #e0edf8;
+  --color-on-navy: #c9dcee;
+  --color-on-navy-line: #2f6291;
+
+  --color-open: #0b6b3a;
+  --color-special: #8a4b00;
+
+  --font-display: 'Red Hat Display Variable', system-ui, sans-serif;
+  --font-text: 'Red Hat Text Variable', system-ui, sans-serif;
+
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
+  --text-xl: clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem);
+  --text-2xl: clamp(1.625rem, 1.4rem + 1vw, 2.25rem);
+  --text-3xl: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);
+  --text-4xl: clamp(2.75rem, 1.8rem + 4vw, 5.25rem);
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.5rem;
+  --space-3xl: clamp(3.5rem, 2.4rem + 4vw, 6rem);
+  --space-section: clamp(4.5rem, 3rem + 6vw, 9rem);
+
+  --container: 84rem;
+  --gutter: clamp(1.25rem, 0.5rem + 3.2vw, 4rem);
+  --header-height: 4.5rem;
+
+  --radius: 6px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

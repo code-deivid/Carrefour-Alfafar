@@ -1,0 +1,214 @@
+import { expect, test } from '@playwright/test'
+
+const MOBILE = { width: 390, height: 844 }
+
+test.describe('menú móvil', () => {
+  test.use({ viewport: MOBILE })
+
+  test('se abre, se cierra con Escape y devuelve el foco', async ({ page }) => {
+    await page.goto('/')
+    const menuButton = page.getByRole('button', { name: 'Abrir menú' })
+    await menuButton.click()
+
+    const menu = page.locator('#main-menu')
+    await expect(menu).toBeVisible()
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Escape')
+    await expect(menu).toBeHidden()
+    await expect(menuButton).toBeFocused()
+  })
+
+  test('navega y se cierra al elegir una sección', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Abrir menú' }).click()
+    await page.locator('#main-menu').getByRole('link', { name: 'Tiendas' }).click()
+
+    await expect(page).toHaveURL('/tiendas')
+    await expect(page.locator('#main-menu')).toBeHidden()
+    await expect(page.locator('html')).not.toHaveCSS('overflow', 'hidden')
+  })
+})
+
+test('la navegación marca la página activa y lleva el foco al contenido', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('#main-menu').getByRole('link', { name: 'Servicios' }).click()
+
+  await expect(page.locator('#main-menu [aria-current="page"]')).toHaveText('Servicios')
+  await expect(page).toHaveTitle('Servicios · Carrefour Alfafar')
+  await expect(page.locator('main')).toBeFocused()
+})
+
+test('el enlace de salto es el primer elemento con foco', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('h1')).toBeVisible()
+  await page.keyboard.press('Tab')
+  await expect(page.getByText('Saltar al contenido principal')).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('main')).toBeFocused()
+})
+
+test('el loader aparece en la primera carga y no en los cambios de ruta', async ({ page }) => {
+  await page.addInitScript(() => {
+    const state = window as unknown as { loaderCount: number }
+    state.loaderCount = 0
+    new MutationObserver((mutations) => {
+      for (const { addedNodes } of mutations) {
+        for (const node of addedNodes) {
+          if (!(node instanceof Element)) continue
+          if (node.matches('.loader') || node.querySelector('.loader')) state.loaderCount += 1
+        }
+      }
+    }).observe(document, { childList: true, subtree: true })
+  })
+  const readLoaderCount = () =>
+    page.evaluate(() => (window as unknown as { loaderCount: number }).loaderCount)
+
+  await page.goto('/')
+  await expect(page.locator('.loader')).toHaveCount(0)
+  expect(await readLoaderCount()).toBe(1)
+
+  await page.locator('#main-menu').getByRole('link', { name: 'Horarios' }).click()
+  await expect(page.locator('h1')).toHaveText('Horarios')
+  expect(await readLoaderCount()).toBe(1)
+})
+
+test('el idioma cambia toda la interfaz y se conserva', async ({ page }) => {
+  await page.goto('/tiendas')
+  await page.getByRole('button', { name: 'Valencià' }).click()
+
+  await expect(page.locator('h1')).toHaveText('Tendes')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ca-valencia')
+  await expect(page).toHaveTitle('Tendes · Carrefour Alfafar')
+
+  await page.reload()
+  await expect(page.locator('h1')).toHaveText('Tendes')
+})
+
+test.describe('directorio de tiendas', () => {
+  test('busca sin acentos y muestra el recuento', async ({ page }) => {
+    await page.goto('/tiendas')
+    await page.getByLabel('Buscar por nombre').fill('fosters')
+    await expect(page.getByRole('status').filter({ hasText: '1 establecimiento' })).toBeVisible()
+    await expect(page.locator('.store')).toHaveCount(1)
+    await expect(page.locator('.store')).toHaveText(/Foster’s Hollywood/)
+    await expect(page).toHaveURL(/q=fosters/)
+  })
+
+  test('filtra por categoría y la guarda en la URL', async ({ page }) => {
+    await page.goto('/tiendas')
+    await page.getByRole('button', { name: 'Tecnología' }).click()
+    await expect(page.locator('.store')).toHaveCount(3)
+    await page.reload()
+    await expect(page.getByRole('button', { name: 'Tecnología' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+  })
+
+  test('ofrece quitar los filtros cuando no hay resultados', async ({ page }) => {
+    await page.goto('/tiendas?q=zzz')
+    await page.getByRole('button', { name: 'Quitar filtros' }).click()
+    await expect(page.locator('.store')).toHaveCount(37)
+  })
+})
+
+test.describe('horarios', () => {
+  const cases = [
+    { name: 'día laborable', instant: '2026-12-02T10:00:00Z', text: 'Abierto hasta las 22:00' },
+    { name: 'domingo', instant: '2026-12-06T10:00:00Z', text: 'Consultar horario especial' },
+    { name: 'festivo', instant: '2026-12-08T10:00:00Z', text: 'Consultar horario especial' },
+    {
+      name: 'festivo local de 2027',
+      instant: '2027-09-08T10:00:00Z',
+      text: 'Consultar horario especial',
+    },
+    {
+      name: 'San Juan de 2027',
+      instant: '2027-06-24T10:00:00Z',
+      text: 'Abierto hasta las 22:00',
+    },
+    { name: 'noche', instant: '2026-12-02T22:30:00Z', text: 'Cerrado por hoy' },
+  ]
+
+  for (const { name, instant, text } of cases) {
+    test(`muestra el estado en ${name}`, async ({ page }) => {
+      await page.clock.setFixedTime(instant)
+      await page.goto('/horarios')
+      await expect(page.locator('.hours__status')).toHaveText([
+        new RegExp(text),
+        new RegExp(text),
+        new RegExp(text),
+      ])
+    })
+  }
+})
+
+test('el calendario completo incluye los festivos locales de 2027', async ({ page }) => {
+  await page.clock.setFixedTime('2026-12-02T10:00:00Z')
+  await page.goto('/horarios')
+  await expect(page.locator('time')).toHaveCount(6)
+  await page.getByRole('button', { name: 'Ver todo el calendario' }).click()
+  await expect(page.getByText('San Vicente Ferrer')).toBeVisible()
+  await expect(page.getByText('Nuestra Señora del Don')).toBeVisible()
+  await expect(page.getByText('Festivo local')).toHaveCount(2)
+  await expect(page.locator('time').last()).toHaveAttribute('datetime', '2027-12-31')
+})
+
+test('el logotipo se muestra sin deformar en cabecera y pie', async ({ page }) => {
+  await page.goto('/')
+  for (const region of ['header', 'footer']) {
+    const logo = page.locator(`${region} img[src="/images/logo-mark.png"]`)
+    await logo.scrollIntoViewIfNeeded()
+    const box = await logo.boundingBox()
+    expect((box?.width ?? 0) / (box?.height ?? 1)).toBeCloseTo(435 / 288, 1)
+  }
+})
+
+test('los años de la portada llevan a su capítulo', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: '2016', exact: true }).click()
+  await expect(page).toHaveURL('/historia#hito-fortyYears')
+  await expect(page.getByText('235', { exact: true })).toBeVisible()
+  await expect(page.locator('#hito-fortyYears')).toBeInViewport()
+})
+
+test('copia la dirección', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('/como-llegar')
+  await page.getByRole('button', { name: 'Copiar dirección' }).click()
+  await expect(page.getByText('Dirección copiada')).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('46910 Alfafar')
+})
+
+test('el mapa no hace peticiones hasta que se pide', async ({ page }) => {
+  const mapRequests: string[] = []
+  await page.route('**://www.openstreetmap.org/**', (route) => {
+    mapRequests.push(route.request().url())
+    return route.fulfill({ body: '<html lang="es"><title>mapa</title></html>' })
+  })
+
+  await page.goto('/como-llegar')
+  await page.waitForLoadState('networkidle')
+  expect(mapRequests).toHaveLength(0)
+
+  await page.getByRole('button', { name: 'Mostrar el mapa interactivo' }).click()
+  await expect(page.locator('iframe')).toBeVisible()
+  expect(mapRequests.length).toBeGreaterThan(0)
+})
+
+test('el comparador aéreo se maneja con teclado', async ({ page }) => {
+  await page.goto('/historia')
+  const slider = page.getByRole('slider')
+  await slider.focus()
+  await page.keyboard.press('Home')
+  await expect(slider).toHaveValue('0')
+  await page.keyboard.press('ArrowRight')
+  await expect(slider).toHaveValue('1')
+})
+
+test('la historia permite cambiar de año', async ({ page }) => {
+  await page.goto('/historia')
+  await page.getByRole('button', { name: '2024' }).click()
+  await expect(page.getByRole('button', { name: '2024' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByText('Ortofoto PNOA de 2024')).toBeVisible()
+})
