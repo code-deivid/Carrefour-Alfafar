@@ -205,13 +205,3 @@ main:focus {
     }
   }
 }
-
-@keyframes reveal-photo {
-  from {
-    clip-path: inset(18% 12% 0 12% round var(--radius));
-  }
-
-  to {
-    clip-path: inset(0 round var(--radius));
-  }
-}

@@ -56,8 +56,6 @@ import { images } from '@/data/images'
     object-fit: cover;
     object-position: 60% 50%;
 
-    @include reveal-on-scroll;
-
     @include from('md') {
       aspect-ratio: 16 / 10;
     }

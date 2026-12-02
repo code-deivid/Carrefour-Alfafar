@@ -144,7 +144,21 @@ const es = {
     yearsLabel: 'Años',
     sourcesLabel: 'Fuentes',
     openingPhoto:
-      'El centro en el vuelo de 1997–98, la imagen más antigua de esta serie en la que ya aparece. CC BY 4.0 scne.es (IGN).',
+      'Imagen ilustrativa del hipermercado con el rótulo de Continente. No es una fotografía documental de 1976.',
+    openingAlt:
+      'Fachada de un hipermercado con el rótulo rojo «Continente» sobre la entrada acristalada y un aparcamiento con coches y clientes.',
+    openingFacts: {
+      opened: 'Apertura',
+      openedValue: '30 de marzo de 1976',
+      sign: 'Rótulo',
+      signValue: 'Continente',
+      today: 'Desde 2000',
+      todayValue: 'Carrefour',
+    },
+    reopeningPhoto: {
+      alt: 'Interior del hipermercado: pasillo con clientes y una pared con las palabras «Gràcies» y «¡Gracias!» sobre una franja de fotografías en blanco y negro.',
+      caption: 'El mural de agradecimiento, junto a la entrada del hipermercado.',
+    },
     prologue: {
       title: 'Antes, la huerta',
       text: 'Arrastra la línea: a un lado, los campos del vuelo de 1956–57; al otro, el centro en 2024.',
@@ -184,12 +198,12 @@ const es = {
     },
     figures: {
       title: 'Así era en 2016',
-      store:
-        'En 2016, {staff} personas trabajaban en Carrefour Alfafar, en {area} de superficie de venta.',
-      region:
-        'La compañía sumaba más de {regional} empleados en la Comunitat Valenciana. De ellos, {founding} seguían en la cadena desde su llegada a València.',
-      suppliers:
-        'Durante 2015 mantuvo relaciones comerciales con {suppliers} empresas valencianas.',
+      stats: {
+        staff: 'personas trabajaban en Carrefour Alfafar',
+        area: 'de superficie de venta',
+        regional: 'empleados en la Comunitat Valenciana',
+        suppliers: 'empresas valencianas proveedoras en 2015',
+      },
       note: 'Cifras históricas de la nota de prensa de Carrefour del 30 de marzo de 2016. No describen la situación actual.',
     },
     popUp: {
@@ -201,12 +215,15 @@ const es = {
         tastings: 'Degustaciones de productos',
       },
     },
-    exterior: {
-      alt: 'Exterior del centro en 2020: cubierta blanca en forma de pirámide sobre la entrada y tótem verde.',
+    energy: {
+      title: 'Cómo funciona',
+      sun: 'Sol',
+      sunText: 'La fuente',
+      panels: 'paneles fotovoltaicos en la cubierta',
+      battery: 'de baterías conectadas a la planta',
       caption:
-        'El acceso en marzo de 2020, antes de la DANA. Foto: Ron Oliver, CC BY-SA 4.0, recortada.',
+        'Los paneles de la cubierta generan electricidad y las baterías permiten almacenarla. Datos anunciados por Carrefour en 2025.',
     },
-    solarCaption: 'Un cuadro por cada panel: {panels}.',
   },
 
   stores: {
@@ -405,10 +422,15 @@ const es = {
       title: 'En bicicleta',
       text: 'Hay aparcamiento para bicicletas en el acceso principal.',
     },
-    photoAlt:
-      'Arrozales inundados de l’Albufera al atardecer, con una casa blanca y una chimenea de ladrillo.',
-    photoCaption:
-      'L’Albufera, el parque natural que da nombre a la avenida. Foto: lach_n, CC BY 2.0, recortada.',
+    visit: {
+      title: 'Te esperamos en Alfafar',
+      text: 'Hipermercado, galería comercial y restauración en el mismo edificio, de lunes a sábado.',
+      stores: 'Ver las tiendas',
+      schedule: 'Consultar horarios',
+      photoAlt:
+        'Mostrador de Liaopastel con pasteles y bollería expuestos y una dependienta atendiendo.',
+      photoCaption: 'Liaopastel, en la galería comercial del centro.',
+    },
   },
 
   footer: {

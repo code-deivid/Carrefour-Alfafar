@@ -26,8 +26,6 @@ import { images } from '@/data/images'
   &__image {
     width: 100%;
     border-radius: var(--radius);
-
-    @include reveal-on-scroll;
   }
 
   // El punto inferior del marcador cae sobre el edificio.

@@ -1,7 +1,13 @@
 import type { App } from 'vue'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 const MOBILE = { width: 390, height: 844 }
+
+/** En escritorio el idioma se elige en un desplegable de la cabecera. */
+async function chooseLanguage(page: Page, name: string) {
+  await page.getByRole('button', { name: /^Idioma/ }).click()
+  await page.locator('#language-list').getByRole('button', { name }).click()
+}
 
 test.describe('menú móvil', () => {
   test.use({ viewport: MOBILE })
@@ -75,14 +81,50 @@ test('el loader aparece en la primera carga y no en los cambios de ruta', async 
 
 test('el idioma cambia toda la interfaz y se conserva', async ({ page }) => {
   await page.goto('/tiendas')
-  await page.getByRole('button', { name: 'Valencià' }).click()
+  await chooseLanguage(page, 'Valencià')
 
   await expect(page.locator('h1')).toHaveText('Tendes')
+  await expect(page.locator('#language-list')).toBeHidden()
   await expect(page.locator('html')).toHaveAttribute('lang', 'ca-valencia')
   await expect(page).toHaveTitle('Tendes · Carrefour Alfafar')
 
   await page.reload()
   await expect(page.locator('h1')).toHaveText('Tendes')
+})
+
+test('el desplegable de idioma se cierra con Escape y devuelve el foco', async ({ page }) => {
+  await page.goto('/')
+  const toggle = page.getByRole('button', { name: /^Idioma/ })
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#language-list')).toBeHidden()
+  await expect(toggle).toBeFocused()
+})
+
+test('en móvil el idioma se elige en el menú, con las dos opciones a la vista', async ({
+  page,
+}) => {
+  await page.setViewportSize(MOBILE)
+  await page.goto('/historia')
+  await page.getByRole('button', { name: 'Abrir menú' }).click()
+  const group = page.getByRole('group', { name: 'Idioma' })
+  await expect(group.getByRole('button', { name: 'Castellano' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await group.getByRole('button', { name: 'Valencià' }).click()
+  await expect(page).toHaveURL('/historia')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ca-valencia')
+})
+
+test('las miniaturas de los vuelos cambian la vista aérea', async ({ page }) => {
+  await page.goto('/historia')
+  const thumbs = page.getByRole('group', { name: 'Elige un año' }).getByRole('button')
+  await expect(thumbs).toHaveCount(5)
+  await thumbs.filter({ hasText: '1956–57' }).click()
+  await expect(thumbs.filter({ hasText: '1956–57' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.aerial__caption')).toContainText('Vuelo americano')
 })
 
 test.describe('directorio de tiendas', () => {
@@ -377,7 +419,7 @@ test.describe('fichas de tienda', () => {
 
   test('cambiar de idioma mantiene la tienda', async ({ page }) => {
     await page.goto('/tiendas/game')
-    await page.getByRole('button', { name: 'Valencià' }).click()
+    await chooseLanguage(page, 'Valencià')
     await expect(page).toHaveURL('/tiendas/game')
     await expect(page.locator('h1')).toHaveText('Game')
     await expect(page).toHaveTitle('Game · Tendes · Carrefour Alfafar')

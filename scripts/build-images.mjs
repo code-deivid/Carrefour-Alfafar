@@ -43,19 +43,12 @@ const images = [
     grade: gradeAerial2024,
   }),
   {
-    file: 'exterior-2020.jpg',
-    name: 'exterior-2020',
-    widths: [640, 1200, 1800],
-    // Encuadre sin personas ni matrículas reconocibles.
-    extract: { left: 1300, top: 60, width: 2100, height: 1050 },
-    credit: EXTERIOR_CREDIT,
-  },
-  {
-    file: 'albufera.jpg',
-    name: 'albufera',
-    widths: [640, 1200, 2000],
-    extract: { left: 0, top: 880, width: 3840, height: 1600 },
-    credit: 'lach_n, CC BY 2.0 (recortada)',
+    // Imagen del rótulo de Continente aportada por el desarrollador (origen sin documentar).
+    file: 'continente.webp',
+    name: 'continente',
+    widths: [640, 1119],
+    quality: 80,
+    credit: 'Proporcionada por el desarrollador del proyecto',
   },
 ]
 

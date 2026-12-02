@@ -33,10 +33,10 @@ function createImageAsset(name: string, width: number, height: number): ImageAss
 const createAerialImage = (year: number) => createImageAsset(`aerial-${year}`, 2000, 1125)
 
 export const images = {
-  exterior: createImageAsset('exterior-2020', 1800, 900),
   /** Edificio recortado sobre fondo transparente. Ver README para sustituirlo. */
   hero: createImageAsset('hero-2020', 2400, 1018),
-  albufera: createImageAsset('albufera', 2000, 833),
+  /** Imagen ilustrativa aportada por el desarrollador: no es una foto documental de 1976. */
+  continente: createImageAsset('continente', 1119, 687),
   aerialSite: createImageAsset('aerial-site', 1500, 1000),
   aerialBefore: createAerialImage(1956),
   aerialCenter: createAerialImage(1998),

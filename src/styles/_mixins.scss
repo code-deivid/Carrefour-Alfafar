@@ -46,14 +46,3 @@ $breakpoints: (
     text-underline-offset: 0.36em;
   }
 }
-
-// La foto se descubre al entrar en pantalla. Sin soporte, o con movimiento reducido, se ve entera.
-@mixin reveal-on-scroll {
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: reveal-photo linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 65%;
-    }
-  }
-}

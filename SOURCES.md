@@ -52,8 +52,9 @@ Fuente: la ficha individual de cada establecimiento en `https://www.cc-carrefour
 | Recurso | Autoría y licencia | Cambios |
 | --- | --- | --- |
 | Ortofotos 1956–57, 1998, 2003, 2008 y 2024 | [IGN/SCNE](https://pnoa.ign.es/), CC BY 4.0 «scne.es» (WMS `pnoa-historico`) | Recorte; ajuste tonal en 2024 |
-| [Exterior, 20/03/2020](https://commons.wikimedia.org/wiki/File:Supermarket_lines_in_Alfafar,_Spain.jpg) | Ron Oliver, CC BY-SA 4.0 | Recortada; en portada e imagen para redes, además, cielo retirado y duotono azul (las versiones conservan la licencia) |
-| [L'Albufera, 25/01/2015](https://commons.wikimedia.org/wiki/File:Albufera_Rice_Paddy_2.jpg) | lach_n, CC BY 2.0 | Recortada |
+| [Exterior, 20/03/2020](https://commons.wikimedia.org/wiki/File:Supermarket_lines_in_Alfafar,_Spain.jpg) | Ron Oliver, CC BY-SA 4.0 | Solo en portada, cierre de Historia e imagen para redes: cielo retirado y duotono azul (las versiones conservan la licencia). Ya no se usa en el hito de 2016 |
+| Rótulo de Continente (`media/originals/continente.webp`), hito de 1976 | Proporcionada por el desarrollador; autor, fecha y licencia sin documentar | Ninguna. Los coches son de finales de los ochenta y las matrículas no son legibles: se presenta como **imagen ilustrativa**, no como fotografía documental de 1976 |
+| Mural «Gràcies / ¡Gracias!» (hito de 2025) y Liaopastel (final de Cómo llegar) | Las fotos de las fichas de tienda, aportadas por el desarrollador | Recorte con `object-fit`; que el mural sea el de la reapertura se deduce de lo que muestra y de la fuente de la SER |
 | Red Hat Display y Red Hat Text | Red Hat, SIL OFL 1.1 | — |
 | Lucide | ISC | — |
 | Logotipo (`public/images/logo.png`) | Marca de Carrefour. Archivo aportado por el promotor del proyecto | Versión sin márgenes transparentes, iconos y loader; forma, color y proporción intactos |
@@ -66,4 +67,4 @@ Fuente: la ficha individual de cada establecimiento en `https://www.cc-carrefour
 
 ## Logotipo: autorización pendiente
 
-Disponer del archivo **no implica autorización**. El uso del logotipo está pendiente de permiso de Carrefour; si no se concede, hay que retirarlo antes de publicar. No se usan logotipos de Carmila. Los de las tiendas identifican a cada establecimiento; los ha aportado el desarrollador y su procedencia está sin documentar, igual que la de las fotos de los locales. Que un archivo sea libre de derechos de autor no elimina la protección de la marca: conviene revisarlo antes de publicar. La foto exterior es anterior a la DANA y así se indica.
+Disponer del archivo **no implica autorización**. El uso del logotipo está pendiente de permiso de Carrefour; si no se concede, hay que retirarlo antes de publicar. No se usan logotipos de Carmila. Los de las tiendas identifican a cada establecimiento; los ha aportado el desarrollador y su procedencia está sin documentar, igual que la de las fotos de los locales. Que un archivo sea libre de derechos de autor no elimina la protección de la marca: conviene revisarlo antes de publicar.

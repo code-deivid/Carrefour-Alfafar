@@ -4,12 +4,13 @@ import AerialTimeline from '@/components/AerialTimeline.vue'
 import HistoryFigures from '@/components/history/HistoryFigures.vue'
 import HistoryMilestone from '@/components/history/HistoryMilestone.vue'
 import HistoryYearNav from '@/components/history/HistoryYearNav.vue'
-import SolarPanels from '@/components/history/SolarPanels.vue'
+import EnergyDiagram from '@/components/history/EnergyDiagram.vue'
 import PageHeading from '@/components/PageHeading.vue'
 import ResponsiveImage from '@/components/ResponsiveImage.vue'
 import { useActiveMilestone } from '@/composables/useActiveMilestone'
 import { milestones } from '@/data/history'
 import { images } from '@/data/images'
+import { getStorePhoto } from '@/data/storePhotos'
 import type { MilestoneLayout } from '@/types'
 
 const layouts: Record<string, MilestoneLayout> = {
@@ -20,6 +21,11 @@ const layouts: Record<string, MilestoneLayout> = {
 }
 
 const { activeMilestone, goTo } = useActiveMilestone()
+
+// El mural de la reapertura aparece en la foto del hipermercado (aportada por el desarrollador).
+const muralPhoto = getStorePhoto('hipermercado-carrefour')
+
+const openingFacts = ['opened', 'sign', 'today'] as const
 </script>
 
 <template>
@@ -42,16 +48,45 @@ const { activeMilestone, goTo } = useActiveMilestone()
           :layout="layouts[milestone.id]"
           :active="milestone.id === activeMilestone.id"
         >
-          <template v-if="milestone.id === 'opening'" #media>
-            <figure class="plate">
+          <template #media>
+            <figure v-if="milestone.id === 'opening'" class="plate">
               <ResponsiveImage
                 class="plate__image"
-                :image="images.aerialCenter"
-                :alt="$t('aerial.viewAlt', { year: '1997–98' })"
-                sizes="(min-width: 1024px) 45vw, 130vw"
+                :image="images.continente"
+                :alt="$t('history.openingAlt')"
+                sizes="(min-width: 1024px) 52vw, 100vw"
               />
               <figcaption class="photo-credit">{{ $t('history.openingPhoto') }}</figcaption>
             </figure>
+            <figure v-else-if="milestone.id === 'reopening' && muralPhoto" class="mural">
+              <img
+                class="mural__image"
+                :src="muralPhoto.src"
+                :alt="$t('history.reopeningPhoto.alt')"
+                width="1000"
+                height="750"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="photo-credit">
+                {{ $t('history.reopeningPhoto.caption') }}
+              </figcaption>
+            </figure>
+          </template>
+          <template #action>
+            <dl v-if="milestone.id === 'opening'" class="facts">
+              <div v-for="fact in openingFacts" :key="fact" class="facts__row">
+                <dt>{{ $t(`history.openingFacts.${fact}`) }}</dt>
+                <dd>{{ $t(`history.openingFacts.${fact}Value`) }}</dd>
+              </div>
+            </dl>
+            <RouterLink
+              v-else-if="milestone.id === 'fiftyYears'"
+              class="closing__link button button--light"
+              to="/#planifica"
+            >
+              {{ $t('home.hero.plan') }}
+            </RouterLink>
           </template>
 
           <div v-if="milestone.id === 'carrefour'" class="flights">
@@ -59,13 +94,8 @@ const { activeMilestone, goTo } = useActiveMilestone()
             <AerialTimeline />
           </div>
           <HistoryFigures v-else-if="milestone.id === 'fortyYears'" />
-          <SolarPanels v-else-if="milestone.id === 'energy'" />
+          <EnergyDiagram v-else-if="milestone.id === 'energy'" />
 
-          <template v-if="milestone.id === 'fiftyYears'" #action>
-            <RouterLink class="closing__link button button--light" to="/#planifica">
-              {{ $t('home.hero.plan') }}
-            </RouterLink>
-          </template>
           <template #closing>
             <figure v-if="milestone.id === 'fiftyYears'" class="closing">
               <ResponsiveImage
@@ -78,17 +108,6 @@ const { activeMilestone, goTo } = useActiveMilestone()
             </figure>
           </template>
         </HistoryMilestone>
-
-        <!-- Lámina aparte: es de 2020, no ilustra la tienda efímera de 2016. -->
-        <figure v-if="milestone.id === 'fortyYears'" class="exterior container">
-          <ResponsiveImage
-            class="exterior__image"
-            :image="images.exterior"
-            :alt="$t('history.exterior.alt')"
-            sizes="(min-width: 1024px) 90vw, 150vw"
-          />
-          <figcaption class="photo-credit">{{ $t('history.exterior.caption') }}</figcaption>
-        </figure>
       </template>
     </div>
   </div>
@@ -135,36 +154,57 @@ const { activeMilestone, goTo } = useActiveMilestone()
 
   &__image {
     width: 100%;
+    aspect-ratio: 1119 / 687;
+    border-radius: var(--radius);
+    object-fit: cover;
+  }
+
+  .photo-credit {
+    margin-top: var(--space-sm);
+  }
+}
+
+// Datos de la apertura: filas con filete, como una ficha.
+.facts {
+  margin-block: var(--space-lg) var(--space-xs);
+  border-top: 2px solid var(--color-navy);
+
+  @include from('lg') {
+    margin-top: auto;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-md);
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  dd {
+    color: var(--color-navy);
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-align: right;
+  }
+}
+
+.mural {
+  &__image {
+    width: 100%;
     aspect-ratio: 4 / 3;
     border-radius: var(--radius);
     object-fit: cover;
-    object-position: 60% 50%;
-
-    @include reveal-on-scroll;
+    // El mural está en la mitad derecha de la foto.
+    object-position: 100% 50%;
   }
-}
 
-.exterior {
-  padding-bottom: clamp(3.5rem, 2rem + 6vw, 8rem);
-
-  // El encuadre se centra en la cubierta.
-  &__image {
-    width: 100%;
-    aspect-ratio: 5 / 4;
-    border-radius: var(--radius);
-    object-fit: cover;
-    object-position: 0 50%;
-
-    @include reveal-on-scroll;
-
-    @include from('md') {
-      aspect-ratio: 2 / 1;
-    }
-  }
-}
-
-.plate,
-.exterior {
   .photo-credit {
     margin-top: var(--space-sm);
   }

@@ -61,7 +61,6 @@ const { layout = 'split' } = defineProps<{
   --title-color: var(--color-navy);
   --year-color: var(--color-text-muted);
   --year-active-color: var(--color-blue);
-  --marker-color: var(--color-red);
   --muted-color: var(--color-text-muted);
 
   // Se suma al scroll-padding de la página para quedar justo bajo la cronología.
@@ -69,6 +68,8 @@ const { layout = 'split' } = defineProps<{
 
   &__grid {
     display: grid;
+    // Columna con mínimo 0: una tira desplazable (miniaturas) no ensancha la página.
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-sm) clamp(2rem, 4vw, 4rem);
     padding-block: clamp(3.5rem, 2rem + 6vw, 8rem);
 
@@ -96,24 +97,11 @@ const { layout = 'split' } = defineProps<{
       top: calc(var(--header-height) + 4rem + var(--space-xl));
       padding-top: 0.35em;
     }
-
-    &::after {
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: 50%;
-      background: var(--marker-color);
-      scale: 0;
-      transition: scale 0.3s var(--ease-out);
-      content: '';
-    }
   }
 
+  // El capítulo en pantalla se marca solo con el color del año.
   &--active &__year {
     color: var(--year-active-color);
-
-    &::after {
-      scale: 1;
-    }
   }
 
   &__intro {
@@ -138,11 +126,20 @@ const { layout = 'split' } = defineProps<{
     font-size: var(--text-lg);
   }
 
-  // El texto a la izquierda y la imagen a la derecha.
+  // La imagen manda: el texto en una columna estrecha a su izquierda.
   &--opening &__intro {
     @include from('lg') {
-      grid-template-columns: 1fr 1.35fr;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
       grid-template-rows: auto 1fr;
+      align-items: start;
+    }
+  }
+
+  &--opening &__body {
+    @include from('lg') {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
     }
   }
 
@@ -159,6 +156,15 @@ const { layout = 'split' } = defineProps<{
   &--headline &__body {
     @include from('lg') {
       grid-column: 2;
+      grid-row: 2;
+    }
+  }
+
+  // La foto ocupa el hueco bajo el titular, a la izquierda del texto.
+  &--headline &__intro > :deep(figure) {
+    @include from('lg') {
+      grid-column: 1;
+      grid-row: 2;
     }
   }
 
@@ -181,7 +187,6 @@ const { layout = 'split' } = defineProps<{
   &--closing {
     --title-color: var(--color-white);
     --year-active-color: var(--color-white);
-    --marker-color: var(--color-white);
 
     color: var(--color-white);
 

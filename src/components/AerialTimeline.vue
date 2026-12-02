@@ -31,16 +31,18 @@ function selectView(id: string) {
       <small class="aerial__credit">{{ $t('aerial.credit') }}</small>
     </div>
 
+    <!-- Miniaturas: se ve qué muestra cada vuelo antes de elegirlo. -->
     <div class="aerial__controls" role="group" :aria-label="$t('aerial.chooseYear')">
       <button
         v-for="view in aerialViews"
         :key="view.id"
-        class="aerial__year"
+        class="aerial__thumb"
         type="button"
         :aria-pressed="view.id === activeId"
         @click="selectView(view.id)"
       >
-        {{ view.label }}
+        <ResponsiveImage class="aerial__thumb-image" :image="view.image" alt="" sizes="160px" />
+        <span class="aerial__thumb-label">{{ view.label }}</span>
       </button>
     </div>
 
@@ -89,38 +91,75 @@ function selectView(id: string) {
     font-size: 0.75rem;
   }
 
+  // En móvil la tira se desplaza en horizontal; desde md caben las cinco.
   &__controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs);
+    display: grid;
+    grid-auto-columns: minmax(7.5rem, 1fr);
+    grid-auto-flow: column;
+    gap: var(--space-sm);
     margin-top: var(--space-md);
+    padding-bottom: 0.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+
+    @include from('md') {
+      grid-auto-columns: 1fr;
+      overflow: visible;
+    }
   }
 
-  &__year {
-    min-height: 2.75rem;
-    padding: 0 0.9rem;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background: var(--color-white);
-    color: var(--color-text);
+  &__thumb {
+    display: grid;
+    gap: 0.45rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-muted);
+    text-align: left;
+    scroll-snap-align: start;
+
+    &:hover {
+      color: var(--color-navy);
+    }
+
+    &:hover .aerial__thumb-image {
+      opacity: 1;
+    }
+  }
+
+  &__thumb-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: calc(var(--radius) - 2px);
+    object-fit: cover;
+    object-position: 72% 50%;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+
+  // El vuelo elegido: imagen plena y filete azul bajo el año.
+  &__thumb-label {
+    padding-top: 0.35rem;
+    border-top: 2px solid var(--color-border);
     font-size: var(--text-sm);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     transition:
-      background-color 0.2s,
       border-color 0.2s,
       color 0.2s;
+  }
 
-    &:hover {
-      border-color: var(--color-blue);
-      color: var(--color-blue);
+  &__thumb[aria-pressed='true'] {
+    color: var(--color-navy);
+
+    .aerial__thumb-image {
+      opacity: 1;
     }
 
-    &[aria-pressed='true'] {
-      border-color: var(--color-blue);
-      background: var(--color-blue);
-      color: var(--color-white);
+    .aerial__thumb-label {
+      border-top-color: var(--color-blue);
     }
   }
 

@@ -4,9 +4,12 @@ import CopyAddressButton from '@/components/CopyAddressButton.vue'
 import ExternalLink from '@/components/ExternalLink.vue'
 import MapLinks from '@/components/MapLinks.vue'
 import PageHeading from '@/components/PageHeading.vue'
-import ResponsiveImage from '@/components/ResponsiveImage.vue'
 import { center } from '@/data/center'
-import { images } from '@/data/images'
+import { getStorePhoto } from '@/data/storePhotos'
+import { stores } from '@/data/stores'
+
+// Una foto de la galería, con su gente: invita a entrar más que un paisaje.
+const visitPhoto = getStorePhoto('liaopastel')
 </script>
 
 <template>
@@ -57,17 +60,32 @@ import { images } from '@/data/images'
       </div>
     </section>
 
-    <figure class="landscape container">
-      <ResponsiveImage
-        class="landscape__image"
-        :image="images.albufera"
-        :alt="$t('directions.photoAlt')"
-        sizes="(min-width: 768px) 92vw, 180vw"
-      />
-      <figcaption class="photo-credit">
-        {{ $t('directions.photoCaption') }}
-      </figcaption>
-    </figure>
+    <section class="visit container" aria-labelledby="visit-title">
+      <figure v-if="visitPhoto" class="visit__figure">
+        <img
+          class="visit__image"
+          :src="visitPhoto.src"
+          :alt="$t('directions.visit.photoAlt')"
+          width="1000"
+          height="667"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="photo-credit">{{ $t('directions.visit.photoCaption') }}</figcaption>
+      </figure>
+      <div class="visit__text">
+        <h2 id="visit-title" class="section-title">{{ $t('directions.visit.title') }}</h2>
+        <p class="visit__lead">{{ $t('directions.visit.text') }}</p>
+        <div class="visit__actions">
+          <RouterLink class="button" to="/tiendas">
+            {{ $t('directions.visit.stores', { count: stores.length }) }}
+          </RouterLink>
+          <RouterLink class="button button--outline" to="/horarios">
+            {{ $t('directions.visit.schedule') }}
+          </RouterLink>
+        </div>
+      </div>
+    </section>
   </div>
 </template>
 
@@ -153,24 +171,42 @@ import { images } from '@/data/images'
   }
 }
 
-.landscape {
+.visit {
+  display: grid;
+  gap: var(--space-xl) clamp(2rem, 5vw, 5rem);
   padding-block: var(--space-section);
+
+  @include from('lg') {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
+  }
 
   &__image {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
     border-radius: var(--radius);
     object-fit: cover;
-    object-position: 70% 60%;
-
-    @include reveal-on-scroll;
-
-    @include from('md') {
-      aspect-ratio: 12 / 5;
-    }
   }
 
   .photo-credit {
+    margin-top: var(--space-xs);
+  }
+
+  &__text {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-md);
+  }
+
+  &__lead {
+    max-width: 38ch;
+    font-size: var(--text-lg);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
     margin-top: var(--space-xs);
   }
 }
