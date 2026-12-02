@@ -9,7 +9,7 @@ import { getStorePhoto } from '@/data/storePhotos'
 import { stores } from '@/data/stores'
 
 // Una foto de la galería, con su gente: invita a entrar más que un paisaje.
-const visitPhoto = getStorePhoto('liaopastel')
+const visitPhoto = getStorePhoto('como-llegar')
 </script>
 
 <template>

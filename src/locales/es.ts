@@ -202,8 +202,10 @@ const es = {
         staff: 'personas trabajaban en Carrefour Alfafar',
         area: 'de superficie de venta',
         regional: 'empleados en la Comunitat Valenciana',
-        suppliers: 'empresas valencianas proveedoras en 2015',
+        suppliers: 'empresas valencianas con las que mantuvo relaciones comerciales en 2015',
       },
+      moreThan: 'Más de',
+      founding: 'De esos empleados, {count} seguían en la compañía desde su llegada a València.',
       note: 'Cifras históricas de la nota de prensa de Carrefour del 30 de marzo de 2016. No describen la situación actual.',
     },
     popUp: {
@@ -217,8 +219,6 @@ const es = {
     },
     energy: {
       title: 'Cómo funciona',
-      sun: 'Sol',
-      sunText: 'La fuente',
       panels: 'paneles fotovoltaicos en la cubierta',
       battery: 'de baterías conectadas a la planta',
       caption:

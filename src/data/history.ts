@@ -14,7 +14,7 @@ export const figures2016 = {
   valencianSuppliers: 959,
 }
 
-/** Planta fotovoltaica anunciada en 2025: se dibuja un punto por panel. */
+/** Planta fotovoltaica y baterías anunciadas en 2025 (esquema de `EnergyDiagram.vue`). */
 export const solarPlant = { panels: 2_296, batteryKwh: 430 }
 
 export const milestones: Milestone[] = [

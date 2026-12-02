@@ -53,6 +53,7 @@ Fuente: la ficha individual de cada establecimiento en `https://www.cc-carrefour
 | --- | --- | --- |
 | Ortofotos 1956–57, 1998, 2003, 2008 y 2024 | [IGN/SCNE](https://pnoa.ign.es/), CC BY 4.0 «scne.es» (WMS `pnoa-historico`) | Recorte; ajuste tonal en 2024 |
 | [Exterior, 20/03/2020](https://commons.wikimedia.org/wiki/File:Supermarket_lines_in_Alfafar,_Spain.jpg) | Ron Oliver, CC BY-SA 4.0 | Solo en portada, cierre de Historia e imagen para redes: cielo retirado y duotono azul (las versiones conservan la licencia). Ya no se usa en el hito de 2016 |
+| Banderas del selector de idioma: [España](https://commons.wikimedia.org/wiki/File:Flag_of_Spain.svg) y [Comunitat Valenciana](https://commons.wikimedia.org/wiki/File:Flag_of_the_Valencian_Community_(2x3).svg) | Wikimedia Commons, dominio público | Optimizadas con SVGO, sin cambiar el dibujo |
 | Rótulo de Continente (`media/originals/continente.webp`), hito de 1976 | Proporcionada por el desarrollador; autor, fecha y licencia sin documentar | Ninguna. Los coches son de finales de los ochenta y las matrículas no son legibles: se presenta como **imagen ilustrativa**, no como fotografía documental de 1976 |
 | Mural «Gràcies / ¡Gracias!» (hito de 2025) y Liaopastel (final de Cómo llegar) | Las fotos de las fichas de tienda, aportadas por el desarrollador | Recorte con `object-fit`; que el mural sea el de la reapertura se deduce de lo que muestra y de la fuente de la SER |
 | Red Hat Display y Red Hat Text | Red Hat, SIL OFL 1.1 | — |

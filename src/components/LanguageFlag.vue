@@ -1,33 +1,17 @@
 <script setup lang="ts">
+import caFlag from '@/assets/flags/ca.svg'
+import esFlag from '@/assets/flags/es.svg'
 import type { LocaleCode } from '@/types'
 
-// Banderas simplificadas para leerse a 20 px: sin escudo ni corona.
-defineProps<{ locale: LocaleCode }>()
+// Banderas completas de Wikimedia Commons (dominio público), optimizadas con SVGO:
+// la de España con escudo y la Real Senyera de la Comunitat Valenciana.
+const flags: Record<LocaleCode, string> = { es: esFlag, ca: caFlag }
 
-// La Real Senyera: cuatro barras rojas sobre amarillo y franja azul junto al asta.
-const senyeraBars = [1, 3, 5, 7]
+defineProps<{ locale: LocaleCode }>()
 </script>
 
 <template>
-  <svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false">
-    <template v-if="locale === 'es'">
-      <rect width="30" height="20" fill="#aa151b" />
-      <rect y="5" width="30" height="10" fill="#f1bf00" />
-    </template>
-    <template v-else>
-      <rect width="30" height="20" fill="#fcdd09" />
-      <rect
-        v-for="bar in senyeraBars"
-        :key="bar"
-        x="7"
-        :y="(bar * 20) / 9"
-        width="23"
-        :height="20 / 9"
-        fill="#da121a"
-      />
-      <rect width="7" height="20" fill="#0f47af" />
-    </template>
-  </svg>
+  <img class="flag" :src="flags[locale]" alt="" width="30" height="20" decoding="async" />
 </template>
 
 <style scoped lang="scss">
@@ -37,6 +21,7 @@ const senyeraBars = [1, 3, 5, 7]
   height: auto;
   aspect-ratio: 3 / 2;
   border-radius: 2px;
+  object-fit: cover;
   // Un filo para que el amarillo no se pierda sobre blanco.
   outline: 1px solid rgb(0 0 0 / 12%);
   outline-offset: -1px;

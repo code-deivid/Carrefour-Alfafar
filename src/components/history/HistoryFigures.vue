@@ -11,7 +11,8 @@ const formatNumber = useFormattedNumber()
 const stats = computed(() => [
   { id: 'staff', value: String(figures2016.storeStaff) },
   { id: 'area', value: `${formatNumber(figures2016.salesArea)}\u00a0m²` },
-  { id: 'regional', value: formatNumber(figures2016.regionalStaff) },
+  // La nota de prensa dice «más de 5.400»: la cifra no es exacta.
+  { id: 'regional', value: formatNumber(figures2016.regionalStaff), approximate: true },
   { id: 'suppliers', value: String(figures2016.valencianSuppliers) },
 ])
 </script>
@@ -21,11 +22,19 @@ const stats = computed(() => [
     <div class="figures">
       <h3 class="figures__title">{{ $t('history.figures.title') }}</h3>
       <dl class="figures__list">
-        <div v-for="{ id, value } in stats" :key="id" class="figures__item">
+        <div v-for="{ id, value, approximate } in stats" :key="id" class="figures__item">
           <dt>{{ $t(`history.figures.stats.${id}`) }}</dt>
-          <dd class="figures__value">{{ value }}</dd>
+          <dd class="figures__value">
+            <span v-if="approximate" class="figures__prefix">{{
+              $t('history.figures.moreThan')
+            }}</span>
+            {{ value }}
+          </dd>
         </div>
       </dl>
+      <p class="figures__founding">
+        {{ $t('history.figures.founding', { count: figures2016.foundingStaff }) }}
+      </p>
       <p class="figures__note">{{ $t('history.figures.note') }}</p>
     </div>
 
@@ -105,9 +114,25 @@ const stats = computed(() => [
     white-space: nowrap;
   }
 
+  // «Más de» en pequeño delante de la cifra: la línea base de las cuatro cifras no cambia.
+  &__prefix {
+    margin-right: 0.15em;
+    font-family: var(--font-text);
+    font-size: var(--text-base);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  &__founding {
+    max-width: 70ch;
+    margin-top: var(--space-md);
+    color: var(--color-navy);
+    font-size: var(--text-base);
+  }
+
   &__note {
     max-width: 70ch;
-    margin-top: var(--space-sm);
+    margin-top: var(--space-xs);
     color: var(--color-text-muted);
     font-size: var(--text-sm);
   }
@@ -141,7 +166,8 @@ const stats = computed(() => [
     font-size: var(--text-sm);
     font-weight: 600;
 
-    li + li::before {
+    // El punto va al final de cada actividad: si la lista parte línea, no la empieza.
+    li:not(:last-child)::after {
       content: '·';
       margin-inline: 0.6em;
       color: var(--color-text-muted);
