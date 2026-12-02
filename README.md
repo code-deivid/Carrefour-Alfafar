@@ -65,7 +65,11 @@ El loader está en `index.html` (marcado y CSS en línea), así se ve con el pri
 
 ## Despliegue
 
-Importa el repositorio en Vercel: detecta Vite y `vercel.json` ya redirige las rutas y añade `noindex`. En otro hosting, publica `dist` y redirige todas las rutas a `index.html`.
+Importa el repositorio en Vercel: detecta Vite y usa `vercel.json` (URL limpias, sin barra final, `noindex` y cabeceras de seguridad).
+
+La build genera un HTML por cada URL válida (las páginas y las 37 fichas, a partir de `src/data/sitePaths.ts`) y un `404.html`, así que cualquier otra dirección responde 404 real sin reescrituras. Lo hace `vite/sitePages.ts`, que también comprueba que los hashes de la CSP coinciden con el script y los estilos en línea de `index.html`: si cambias el loader, la build te dice qué hash poner. `npm run preview` reproduce estas respuestas y cabeceras en local. Detalle y comprobaciones tras desplegar: [SEO-AUDIT.md](SEO-AUDIT.md).
+
+En otro hosting, publica `dist` con las URL sin extensión (`/historia` → `historia.html`), `404.html` para el resto y las cabeceras de `vercel.json`.
 
 ## Documentación
 

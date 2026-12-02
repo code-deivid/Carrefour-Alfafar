@@ -1,0 +1,4 @@
+# Propuesta conceptual: el noindex de cada página (meta y X-Robots-Tag) impide la
+# indexación. No se bloquea el rastreo para que los buscadores puedan leer ese noindex.
+User-agent: *
+Allow: /

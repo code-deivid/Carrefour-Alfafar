@@ -15,6 +15,8 @@ const PATHS = [
   '/no-existe',
   '/tiendas/no-existe',
 ]
+// Estas responden 404 de verdad: el error del propio documento es el esperado.
+const NOT_FOUND_PATHS = new Set(['/no-existe', '/tiendas/no-existe'])
 const WIDTHS = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]
 
 for (const path of PATHS) {
@@ -33,15 +35,26 @@ for (const path of PATHS) {
 
     test('carga sin errores de consola ni recursos rotos', async ({ page }) => {
       const problems: string[] = []
+      const expectedStatus = NOT_FOUND_PATHS.has(path) ? 404 : 200
       page.on('console', (message) => {
-        if (['error', 'warning'].includes(message.type())) problems.push(message.text())
+        const isOwnStatus =
+          expectedStatus === 404 &&
+          message.text().includes('status of 404') &&
+          message.location().url.endsWith(path)
+        if (['error', 'warning'].includes(message.type()) && !isOwnStatus) {
+          problems.push(message.text())
+        }
       })
       page.on('pageerror', (error) => problems.push(error.message))
       page.on('response', (response) => {
-        if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`)
+        const isDocument = response.request().isNavigationRequest()
+        if (response.status() >= 400 && !isDocument) {
+          problems.push(`${response.status()} ${response.url()}`)
+        }
       })
 
-      await page.goto(path)
+      const response = await page.goto(path)
+      expect(response?.status()).toBe(expectedStatus)
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
       await page.waitForLoadState('networkidle')
       expect(problems).toEqual([])
