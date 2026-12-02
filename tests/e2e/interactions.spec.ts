@@ -278,3 +278,91 @@ test('la historia permite cambiar de año', async ({ page }) => {
   await expect(page.getByRole('button', { name: '2024' })).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByText('Ortofoto PNOA de 2024')).toBeVisible()
 })
+
+test.describe('fichas de tienda', () => {
+  test('la tarjeta abre la ficha en otra pestaña y el directorio conserva su estado', async ({
+    page,
+    context,
+  }) => {
+    await page.goto('/tiendas?q=a&categoria=fashion')
+    await page.evaluate(() => window.scrollTo(0, 300))
+    const card = page.locator('.store__link', { hasText: 'Misako' })
+    await expect(card).toHaveAttribute('target', '_blank')
+    await expect(card).toHaveAttribute('rel', 'noopener noreferrer')
+
+    const [detail] = await Promise.all([context.waitForEvent('page'), card.click()])
+    await expect(detail).toHaveURL('/tiendas/misako')
+    await expect(detail.locator('h1')).toHaveText('Misako')
+    await expect(detail).toHaveTitle('Misako · Tiendas · Carrefour Alfafar')
+
+    await expect(page).toHaveURL('/tiendas?q=a&categoria=fashion')
+    expect(await page.evaluate(() => window.scrollY)).toBe(300)
+  })
+
+  test('el acceso directo y la recarga muestran la ficha', async ({ page }) => {
+    await page.goto('/tiendas/belros')
+    await expect(page.locator('h1')).toHaveText('Belros')
+    await page.reload()
+    await expect(page.locator('h1')).toHaveText('Belros')
+    await expect(page.getByRole('navigation', { name: 'Estás en' })).toContainText('Tiendas')
+  })
+
+  test('muestra el horario y los contactos publicados en la ficha oficial', async ({ page }) => {
+    await page.goto('/tiendas/belros')
+    const schedule = page.locator('.schedule')
+    await expect(schedule).toContainText('Lunes a sábado')
+    await expect(schedule).toContainText('Festivos de apertura')
+    await expect(schedule.locator('.schedule__time')).toHaveText(['10:00–22:00', '10:00–22:00'])
+    await expect(page.getByRole('link', { name: '963 761 386' })).toHaveAttribute(
+      'href',
+      'tel:+34963761386',
+    )
+    await expect(page.getByRole('link', { name: 'info@belros.com' })).toHaveAttribute(
+      'href',
+      'mailto:info@belros.com',
+    )
+    const website = page.getByRole('link', { name: /Visitar web/ })
+    await expect(website).toHaveAttribute('href', 'http://www.belros.com')
+    await expect(website).toHaveAttribute('target', '_blank')
+  })
+
+  test('una ficha sin contacto ni descripción lo indica sin inventar datos', async ({ page }) => {
+    await page.goto('/tiendas/nm-complementos')
+    await expect(page.locator('.contact')).toContainText('no publica datos de contacto')
+    await expect(page.locator('.detail__about')).toHaveCount(0)
+    await expect(page.locator('.detail__placeholder')).toBeVisible()
+    await expect(page.locator('.schedule')).toContainText('No publicado')
+  })
+
+  test('cambiar de idioma mantiene la tienda', async ({ page }) => {
+    await page.goto('/tiendas/game')
+    await page.getByRole('button', { name: 'Valencià' }).click()
+    await expect(page).toHaveURL('/tiendas/game')
+    await expect(page.locator('h1')).toHaveText('Game')
+    await expect(page).toHaveTitle('Game · Tendes · Carrefour Alfafar')
+    await expect(page.getByRole('heading', { name: 'Horari', exact: true })).toBeVisible()
+  })
+
+  test('las tiendas relacionadas llevan a su ficha', async ({ page }) => {
+    await page.goto('/tiendas/misako')
+    const related = page.locator('.related .store__link')
+    await expect(related).toHaveCount(4)
+    const href = await related.first().getAttribute('href')
+    await related.first().click()
+    await expect(page).toHaveURL(href ?? '')
+    await expect(page.locator('.related .store__link')).toHaveCount(4)
+  })
+
+  test('un identificador inexistente muestra la página 404', async ({ page }) => {
+    await page.goto('/tiendas/no-existe')
+    await expect(page).toHaveTitle('Página no encontrada · Carrefour Alfafar')
+    await expect(page).toHaveURL('/tiendas/no-existe')
+  })
+
+  test('los destacados de la portada abren la ficha en otra pestaña', async ({ page }) => {
+    await page.goto('/')
+    const link = page.locator('.directory__store').first()
+    await expect(link).toHaveAttribute('href', '/tiendas/hipermercado-carrefour')
+    await expect(link).toHaveAttribute('target', '_blank')
+  })
+})

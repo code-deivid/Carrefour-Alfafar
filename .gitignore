@@ -8,3 +8,4 @@ playwright-report
 .impeccable/review
 .vscode/*
 .DS_Store
+.playwright-mcp

@@ -53,6 +53,11 @@ const ca: MessageSchema = {
       title: 'Com arribar',
       description: 'Adreça, mapes i accessos en cotxe, transport públic i bicicleta.',
     },
+    storeDetail: {
+      title: '{name} · Tendes',
+      description:
+        '{name} al Centre Comercial Carrefour Alfafar: horari, contacte i descripció de l’establiment.',
+    },
     notFound: {
       title: 'Pàgina no trobada',
       description: 'La pàgina que busques no existix.',
@@ -221,8 +226,7 @@ const ca: MessageSchema = {
     searchEverywhere: 'Busca en totes les categories',
     logoNote:
       'Els logotips pertanyen als seus titulars; si no n’hi ha un d’ús lliure, es mostra el nom.',
-    officialPage: 'Fitxa oficial',
-    website: 'Web',
+    viewDetails: 'Mira la fitxa',
     note: 'Horaris copiats de la fitxa oficial de cada establiment el {date}; si no apareixen, és que la fitxa no els publica. Els diumenges i festius poden variar.',
     categories: {
       food: 'Alimentació',
@@ -238,6 +242,39 @@ const ca: MessageSchema = {
       mondayToSaturday: 'Dl. a ds.',
       mondayToFriday: 'Dl. a dv.',
       saturday: 'Dissabte',
+      openingHolidays: 'Festius',
+    },
+  },
+
+  storeDetail: {
+    breadcrumb: 'Estàs en',
+    back: 'Torna al directori',
+    about: 'Sobre {name}',
+    descriptionSource: 'Text basat en la fitxa oficial del centre.',
+    photoAlt: 'Local de {name} al Centre Comercial Carrefour Alfafar',
+    photoPending: 'Encara no hi ha cap fotografia d’este local.',
+    hours: 'Horari',
+    holidayHours: 'Festius d’obertura',
+    specialHours: 'Horaris especials',
+    notPublished: 'No publicat',
+    noHours: 'La fitxa oficial no publica l’horari d’este establiment.',
+    centerSchedule: 'Horari i festius del centre',
+    hoursSource: 'Segons la fitxa oficial, consultada el {date}.',
+    contact: 'Contacte',
+    phone: 'Telèfon',
+    whatsapp: 'WhatsApp',
+    email: 'Correu electrònic',
+    visitWebsite: 'Visita la web',
+    social: 'Xarxes socials',
+    noContact: 'La fitxa oficial no publica dades de contacte d’este establiment.',
+    officialPage: 'Fitxa oficial del centre',
+    related: 'També et pot interessar',
+    allStores: 'Mira les {count} tendes',
+    days: {
+      mondayToSaturday: 'Dilluns a dissabte',
+      mondayToFriday: 'Dilluns a divendres',
+      saturday: 'Dissabtes',
+      openingHolidays: 'Festius d’obertura',
     },
   },
 

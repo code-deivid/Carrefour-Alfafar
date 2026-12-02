@@ -6,8 +6,7 @@ import StoreCard from '@/components/stores/StoreCard.vue'
 import StoreFilters from '@/components/stores/StoreFilters.vue'
 import { useFormattedDate } from '@/composables/useFormattedDate'
 import { useStoreFilters } from '@/composables/useStoreFilters'
-import { SCHEDULES_VERIFIED_ON } from '@/data/schedules'
-import { ANCHOR_STORE_ID, stores } from '@/data/stores'
+import { ANCHOR_STORE_ID, stores, STORES_VERIFIED_ON } from '@/data/stores'
 
 const { query, category, filteredStores, hasFilters, resetFilters } = useStoreFilters()
 const formatDate = useFormattedDate()
@@ -55,6 +54,7 @@ const visibleStores = computed(() =>
           :key="store.id"
           :store="store"
           :featured="!hasFilters && store.id === ANCHOR_STORE_ID"
+          new-tab
         />
       </TransitionGroup>
 
@@ -77,7 +77,7 @@ const visibleStores = computed(() =>
       </div>
 
       <p class="directory__note">
-        {{ $t('stores.note', { date: formatDate(SCHEDULES_VERIFIED_ON) }) }}
+        {{ $t('stores.note', { date: formatDate(STORES_VERIFIED_ON) }) }}
         {{ $t('stores.logoNote') }}
       </p>
     </div>

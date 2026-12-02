@@ -41,7 +41,11 @@ npm run test:e2e     # Playwright
 
 **Datos.** Los hechos viven en `src/data` y los textos en `src/locales`. Al cambiar un dato, actualiza `SOURCES.md`.
 
-**Añadir una tienda.** Añade un objeto a `stores` en `src/data/stores.ts`. El `id` es el final de la URL de su ficha oficial. Sin `hours` se muestra que el horario no está publicado. Las tiendas de la portada se eligen en `FEATURED_STORE_IDS`.
+**Añadir una tienda.** Añade un objeto a `stores` en `src/data/stores.ts`. El `id` es el final de la URL de su ficha oficial y también el de su ficha en esta web (`/tiendas/<id>`, una sola vista: `StoreDetailView.vue`). Horario, teléfono, WhatsApp, correo, web y redes van en el mismo objeto; lo que falte simplemente no se muestra. Sin `hours` se indica que el horario no está publicado. Las tiendas de la portada se eligen en `FEATURED_STORE_IDS`.
+
+**Descripción de una tienda.** En `src/data/storeDescriptions.ts`, en castellano y valenciano, con la misma estructura en los dos idiomas (un texto es un párrafo; un array, una lista).
+
+**Fotografía de un local.** Guarda `src/assets/store-photos/<id>.webp` (3:2, 1600 × 1067 px) y aparece en su ficha; sin archivo se muestra un hueco con el logotipo. También puedes dejar el original en `media/originals/store-photos/<id>.jpg` y ejecutar `npm run images:stores`, que lo recorta y lo convierte. Si la licencia exige atribución, añade el pie y el crédito en `photoDetails` de `src/data/storePhotos.ts`.
 
 **Cambiar horarios.** En `src/data/schedules.ts`: `areaSchedules`, `specialDays` (por orden de fecha) y `SCHEDULES_VERIFIED_ON`. Amplía `SCHEDULE_COVERAGE` al añadir días; fuera de ese tramo no se afirma que esté abierto.
 

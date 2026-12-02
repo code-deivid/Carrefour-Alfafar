@@ -1,48 +1,49 @@
 <script setup lang="ts">
-import ExternalLink from '@/components/ExternalLink.vue'
+import { ArrowRight, ArrowUpRight } from '@lucide/vue'
 import StoreSign from '@/components/stores/StoreSign.vue'
-import { getOfficialStoreUrl } from '@/data/stores'
 import type { Store, TimeRange } from '@/types'
 
-defineProps<{ store: Store; featured?: boolean }>()
+const { newTab = false, headingLevel = 'h2' } = defineProps<{
+  store: Store
+  featured?: boolean
+  /** En el directorio, la ficha se abre aparte para no perder búsqueda, filtros ni scroll. */
+  newTab?: boolean
+  headingLevel?: 'h2' | 'h3'
+}>()
 
 const formatRanges = (ranges: TimeRange[]) =>
   ranges.map(({ opens, closes }) => `${opens}–${closes}`).join(' / ')
 </script>
 
+<!-- Toda la tarjeta es un único enlace a la ficha: dentro no hay otros enlaces. -->
 <template>
   <li class="store" :class="{ 'store--featured': featured }">
-    <StoreSign class="store__sign" :store="store" compact />
+    <RouterLink
+      class="store__link"
+      :to="{ name: 'storeDetail', params: { slug: store.id } }"
+      :target="newTab ? '_blank' : undefined"
+      :rel="newTab ? 'noopener noreferrer' : undefined"
+    >
+      <StoreSign class="store__sign" :store="store" compact />
 
-    <div class="store__info">
-      <h2 class="store__name">{{ store.name }}</h2>
-      <p class="store__category">{{ $t(`stores.categories.${store.category}`) }}</p>
+      <div class="store__info">
+        <component :is="headingLevel" class="store__name">{{ store.name }}</component>
+        <p class="store__category">{{ $t(`stores.categories.${store.category}`) }}</p>
 
-      <template v-if="store.hours">
-        <p v-for="{ days, ranges } in store.hours" :key="days" class="store__hours">
-          {{ $t(`stores.days.${days}`) }}
-          <span class="store__range">{{ formatRanges(ranges) }}</span>
-        </p>
-      </template>
+        <template v-if="store.hours">
+          <p v-for="{ days, ranges } in store.hours" :key="days" class="store__hours">
+            {{ $t(`stores.days.${days}`) }}
+            <span class="store__range">{{ formatRanges(ranges) }}</span>
+          </p>
+        </template>
 
-      <p class="store__links">
-        <ExternalLink
-          class="store__link"
-          :href="getOfficialStoreUrl(store.id)"
-          :context="store.name"
-        >
-          {{ $t('stores.officialPage') }}
-        </ExternalLink>
-        <ExternalLink
-          v-if="store.website"
-          class="store__link"
-          :href="store.website"
-          :context="store.name"
-        >
-          {{ $t('stores.website') }}
-        </ExternalLink>
-      </p>
-    </div>
+        <span class="store__more">
+          {{ $t('stores.viewDetails') }}
+          <component :is="newTab ? ArrowUpRight : ArrowRight" aria-hidden="true" />
+          <span v-if="newTab" class="visually-hidden">{{ $t('site.newTab') }}</span>
+        </span>
+      </div>
+    </RouterLink>
   </li>
 </template>
 
@@ -51,23 +52,36 @@ const formatRanges = (ranges: TimeRange[]) =>
   --detail-size: 0.875rem;
 
   display: grid;
-  // En móvil, el rótulo a la izquierda y los datos a la derecha.
-  grid-template-columns: clamp(5.5rem, 28vw, 9rem) minmax(0, 1fr);
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-white);
-  transition: border-color 0.25s;
-
-  &:hover {
-    border-color: var(--color-blue);
-  }
 
   @include from('sm') {
     --detail-size: 0.9375rem;
+  }
 
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+  &__link {
+    display: grid;
+    // En móvil, el rótulo a la izquierda y los datos a la derecha.
+    grid-template-columns: clamp(5.5rem, 28vw, 9rem) minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-white);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.25s;
+
+    @include from('sm') {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+    }
+
+    &:hover {
+      border-color: var(--color-blue);
+    }
+
+    // El anillo de foco no queda recortado por `overflow: hidden`.
+    &:focus-visible {
+      outline-offset: 2px;
+    }
   }
 
   &__sign {
@@ -112,6 +126,10 @@ const formatRanges = (ranges: TimeRange[]) =>
     margin-top: var(--space-xs);
     font-size: var(--detail-size);
     line-height: 1.35;
+
+    & + & {
+      margin-top: 0.15rem;
+    }
   }
 
   &__range {
@@ -120,43 +138,47 @@ const formatRanges = (ranges: TimeRange[]) =>
     font-variant-numeric: tabular-nums;
   }
 
-  &__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-md);
+  &__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
     margin-top: auto;
-    padding-top: var(--space-xs);
+    padding-top: var(--space-sm);
+    color: var(--color-blue);
     font-size: var(--detail-size);
+    font-weight: 650;
+
+    svg {
+      width: 1.05em;
+      height: 1.05em;
+      transition: transform 0.3s var(--ease-out);
+    }
   }
 
-  &__link {
-    min-height: 2rem;
-    color: var(--color-blue);
-    font-weight: 600;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.28em;
-    transition: text-decoration-color 0.2s;
-
-    &:hover {
-      text-decoration-color: currentcolor;
-    }
+  &__link:hover &__more svg,
+  &__link:focus-visible &__more svg {
+    transform: translate(2px, -2px);
   }
 
   // El hipermercado abre el directorio: fila completa o cuatro huecos, según el ancho.
   &--featured {
     grid-column: 1 / -1;
 
-    @include from('sm') {
-      grid-template-columns: 1.15fr 1fr;
-      grid-template-rows: auto;
-    }
-
     @include from('xl') {
       grid-column: span 2;
       grid-row: span 2;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: 1fr auto;
+    }
+
+    .store__link {
+      @include from('sm') {
+        grid-template-columns: 1.15fr 1fr;
+        grid-template-rows: auto;
+      }
+
+      @include from('xl') {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 1fr auto;
+      }
     }
 
     .store__sign {
@@ -197,17 +219,17 @@ const formatRanges = (ranges: TimeRange[]) =>
     }
 
     .store__category,
-    .store__hours {
+    .store__hours,
+    .store__more {
       @include from('sm') {
         font-size: var(--text-base);
       }
     }
 
-    .store__links {
+    .store__more {
       @include from('sm') {
         margin-top: 0;
         padding-top: var(--space-md);
-        font-size: var(--text-base);
       }
     }
   }

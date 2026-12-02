@@ -15,9 +15,14 @@ import { featuredStores, stores } from '@/data/stores'
 
       <ul class="directory__list">
         <li v-for="store in featuredStores" :key="store.id">
-          <RouterLink class="directory__store" :to="{ path: '/tiendas', query: { q: store.name } }">
+          <RouterLink
+            class="directory__store"
+            :to="{ name: 'storeDetail', params: { slug: store.id } }"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <StoreSign :store="store" />
-            <span class="visually-hidden">{{ store.name }}</span>
+            <span class="visually-hidden">{{ store.name }} {{ $t('site.newTab') }}</span>
           </RouterLink>
         </li>
       </ul>

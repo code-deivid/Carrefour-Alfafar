@@ -31,7 +31,9 @@ rounded:
 
 **Composición.** Cada sección tiene la suya: portada a sangre, horas en filas, foto y regla de años, rótulos de tiendas en rejilla, servicios en texto corrido, tres fechas sobre marino, plano con marcador. En la historia, 1976 llena el ancho, 2016 se lee en frases, 2024 calla, 2025 es un titular y 2026 recupera el edificio de la portada.
 
-**Directorio.** Rejilla de 1, 2, 3 o 4 columnas con el hipermercado destacado. Los logotipos caben en una caja del 60 × 48 % sobre blanco, con `object-fit: contain`; el rótulo tipográfico va sobre gris muy claro. En móvil la tarjeta es horizontal y usa iniciales.
+**Directorio.** Rejilla de 1, 2, 3 o 4 columnas con el hipermercado destacado. Los logotipos caben en una caja del 60 × 48 % sobre blanco, con `object-fit: contain`; el rótulo tipográfico va sobre gris muy claro. En móvil la tarjeta es horizontal y usa iniciales. Toda la tarjeta es un único enlace a la ficha («Ver ficha» con flecha); en el directorio y la portada se abre en otra pestaña.
+
+**Ficha de tienda.** Migas de pan, logotipo en caja apaisada y nombre a tamaño contenido (máximo 3rem). Debajo, foto 3:2 (4:3 a sangre en móvil) o un hueco blanco 2:1 con el logotipo; a la derecha en escritorio, el horario como tabla con línea marina de 2px y el contacto sobre celeste con «Visitar web» como único botón. La descripción, a 66ch. Cierra con cuatro tarjetas del directorio («También te puede interesar»). En móvil: foto, horario, contacto y descripción; en tablet, horario y contacto en dos columnas.
 
 **Historia.** Carril de 8,5rem con el año fijo y contenido a la derecha; composiciones `split`, `opening`, `headline`, `quiet` y `closing`. Las fuentes se pliegan. La cronología fija marca un solo año con una etiqueta roja que rodea la cifra y muestra el título del hito (`useActiveMilestone`).
 

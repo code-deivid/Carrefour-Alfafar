@@ -13,6 +13,9 @@ const DESKTOP_QUERY = '(min-width: 1024px)'
 const listItems = navigationItems.filter(({ name }) => name !== 'directions')
 
 const route = useRoute()
+
+// Dentro de una ficha de tienda, «Tiendas» sigue marcada como sección actual.
+const isSectionOf = (name: string) => name === 'stores' && route.name === 'storeDetail'
 const isMenuOpen = ref(false)
 const header = useTemplateRef('header')
 const menuButton = useTemplateRef('menuButton')
@@ -83,7 +86,13 @@ onUnmounted(() => {
         <nav class="header__nav" :aria-label="$t('nav.label')">
           <ul class="header__list">
             <li v-for="{ name, path } in listItems" :key="name">
-              <RouterLink class="header__link" :to="path" @click="closeMenu">
+              <RouterLink
+                class="header__link"
+                :class="{ 'header__link--section': isSectionOf(name) }"
+                :to="path"
+                v-bind="isSectionOf(name) ? { 'aria-current': 'true' } : {}"
+                @click="closeMenu"
+              >
                 {{ $t(`nav.${name}`) }}
               </RouterLink>
             </li>
@@ -289,7 +298,8 @@ onUnmounted(() => {
       color: var(--color-blue);
     }
 
-    &.router-link-exact-active {
+    &.router-link-exact-active,
+    &--section {
       color: var(--color-blue);
 
       &::after {

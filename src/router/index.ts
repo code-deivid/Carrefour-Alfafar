@@ -1,15 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '@/views/HomeView.vue'
+import { routes } from './routes'
 
-/** Coincide con las claves de `meta` en los archivos de traducción. */
-export type PageKey =
-  'home' | 'history' | 'stores' | 'services' | 'schedule' | 'directions' | 'notFound'
-
-declare module 'vue-router' {
-  interface RouteMeta {
-    page: PageKey
-  }
-}
+export type { PageKey } from './routes'
 
 export const navigationItems = [
   { name: 'home', path: '/' },
@@ -30,45 +22,7 @@ function getAnchorOffset(hash: string): number {
 
 export const router = createRouter({
   history: createWebHistory(),
-  routes: [
-    { path: '/', name: 'home', component: HomeView, meta: { page: 'home' } },
-    {
-      path: '/historia',
-      name: 'history',
-      component: () => import('@/views/HistoryView.vue'),
-      meta: { page: 'history' },
-    },
-    {
-      path: '/tiendas',
-      name: 'stores',
-      component: () => import('@/views/StoresView.vue'),
-      meta: { page: 'stores' },
-    },
-    {
-      path: '/servicios',
-      name: 'services',
-      component: () => import('@/views/ServicesView.vue'),
-      meta: { page: 'services' },
-    },
-    {
-      path: '/horarios',
-      name: 'schedule',
-      component: () => import('@/views/ScheduleView.vue'),
-      meta: { page: 'schedule' },
-    },
-    {
-      path: '/como-llegar',
-      name: 'directions',
-      component: () => import('@/views/DirectionsView.vue'),
-      meta: { page: 'directions' },
-    },
-    {
-      path: '/:pathMatch(.*)*',
-      name: 'notFound',
-      component: () => import('@/views/NotFoundView.vue'),
-      meta: { page: 'notFound' },
-    },
-  ],
+  routes,
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition
     if (to.hash) return { el: to.hash, top: getAnchorOffset(to.hash) }

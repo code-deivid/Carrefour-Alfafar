@@ -1,6 +1,7 @@
 import { watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
+import { getStoreById } from '@/data/stores'
 import { locales } from '@/locales'
 
 function setMetaContent(selector: string, content: string) {
@@ -23,9 +24,13 @@ export function usePageMetadata() {
     const { page } = route.meta
     if (!page) return
 
-    const pageTitle = t(`meta.${page}.title`)
+    // Las fichas llevan el nombre de su tienda; el router ya ha comprobado que existe.
+    const store = page === 'storeDetail' ? getStoreById(String(route.params.slug)) : undefined
+    const values = store ? { name: store.name } : {}
+
+    const pageTitle = t(`meta.${page}.title`, values)
     const title = page === 'home' ? pageTitle : `${pageTitle} · ${t('site.name')}`
-    const description = t(`meta.${page}.description`)
+    const description = t(`meta.${page}.description`, values)
 
     document.title = title
     setMetaContent('meta[name="description"]', description)

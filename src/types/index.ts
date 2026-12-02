@@ -9,22 +9,47 @@ export interface TimeRange {
   closes: string
 }
 
-export type DayGroup = 'mondayToSaturday' | 'mondayToFriday' | 'saturday'
+/** Texto que cambia con el idioma. */
+export type LocalizedText = Record<LocaleCode, string>
+
+/** `openingHolidays`: los «festivos de apertura» que publica alguna ficha oficial. */
+export type DayGroup = 'mondayToSaturday' | 'mondayToFriday' | 'saturday' | 'openingHolidays'
 
 export interface StoreHours {
   days: DayGroup
   ranges: TimeRange[]
 }
 
+export type SocialNetwork = 'facebook' | 'instagram' | 'x' | 'tiktok' | 'youtube' | 'linkedin'
+
+export interface SocialProfile {
+  network: SocialNetwork
+  url: string
+}
+
 export interface Store {
-  /** Coincide con el slug de la ficha en el directorio oficial. */
+  /** Coincide con el slug de la ficha en el directorio oficial y con la ruta /tiendas/:id. */
   id: string
   name: string
   category: StoreCategory
   /** Solo horarios publicados en la ficha oficial del establecimiento. */
   hours?: StoreHours[]
+  /** Horarios especiales publicados (rebajas, campañas…), tal como los da la ficha. */
+  specialHours?: LocalizedText[]
+  /** Nueve cifras, sin espacios, tal como figuran en la ficha. */
+  phone?: string
+  whatsapp?: string
+  email?: string
   website?: string
+  social?: SocialProfile[]
+  /** Aclaración sobre los datos de contacto, cuando las fuentes no coinciden. */
+  contactNote?: LocalizedText
 }
+
+/** Un párrafo, o una lista si es un array. */
+export type DescriptionBlock = string | string[]
+
+export type StoreDescription = Record<LocaleCode, DescriptionBlock[]>
 
 export type CenterAreaId = 'hypermarket' | 'gallery' | 'restaurants'
 

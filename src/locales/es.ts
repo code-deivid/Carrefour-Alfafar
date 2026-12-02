@@ -51,6 +51,11 @@ const es = {
       title: 'Cómo llegar',
       description: 'Dirección, mapas y accesos en coche, transporte público y bicicleta.',
     },
+    storeDetail: {
+      title: '{name} · Tiendas',
+      description:
+        '{name} en el Centro Comercial Carrefour Alfafar: horario, contacto y descripción del establecimiento.',
+    },
     notFound: {
       title: 'Página no encontrada',
       description: 'La página que buscas no existe.',
@@ -219,8 +224,7 @@ const es = {
     searchEverywhere: 'Buscar en todas las categorías',
     logoNote:
       'Los logotipos pertenecen a sus titulares; si no hay uno de uso libre, se muestra el nombre.',
-    officialPage: 'Ficha oficial',
-    website: 'Web',
+    viewDetails: 'Ver ficha',
     note: 'Horarios copiados de la ficha oficial de cada establecimiento el {date}; si no aparecen, es que la ficha no los publica. Los domingos y festivos pueden variar.',
     categories: {
       food: 'Alimentación',
@@ -236,6 +240,39 @@ const es = {
       mondayToSaturday: 'Lun. a sáb.',
       mondayToFriday: 'Lun. a vie.',
       saturday: 'Sábado',
+      openingHolidays: 'Festivos',
+    },
+  },
+
+  storeDetail: {
+    breadcrumb: 'Estás en',
+    back: 'Volver al directorio',
+    about: 'Sobre {name}',
+    descriptionSource: 'Texto basado en la ficha oficial del centro.',
+    photoAlt: 'Local de {name} en el Centro Comercial Carrefour Alfafar',
+    photoPending: 'Todavía no hay una fotografía de este local.',
+    hours: 'Horario',
+    holidayHours: 'Festivos de apertura',
+    specialHours: 'Horarios especiales',
+    notPublished: 'No publicado',
+    noHours: 'La ficha oficial no publica el horario de este establecimiento.',
+    centerSchedule: 'Horario y festivos del centro',
+    hoursSource: 'Según la ficha oficial, consultada el {date}.',
+    contact: 'Contacto',
+    phone: 'Teléfono',
+    whatsapp: 'WhatsApp',
+    email: 'Correo electrónico',
+    visitWebsite: 'Visitar web',
+    social: 'Redes sociales',
+    noContact: 'La ficha oficial no publica datos de contacto de este establecimiento.',
+    officialPage: 'Ficha oficial del centro',
+    related: 'También te puede interesar',
+    allStores: 'Ver las {count} tiendas',
+    days: {
+      mondayToSaturday: 'Lunes a sábado',
+      mondayToFriday: 'Lunes a viernes',
+      saturday: 'Sábados',
+      openingHolidays: 'Festivos de apertura',
     },
   },
 

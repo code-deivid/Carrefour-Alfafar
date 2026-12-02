@@ -1,6 +1,6 @@
 # Fuentes
 
-Consulta: **1 de diciembre de 2026**. Los enlaces están en `src/data/sources.ts` y `src/data/center.ts`.
+Consulta: **1 de diciembre de 2026**; fichas de tienda, **2 de diciembre de 2026**. Los enlaces están en `src/data/sources.ts` y `src/data/center.ts`.
 
 ## Datos y procedencia
 
@@ -33,6 +33,18 @@ Las categorías de las tiendas son una reagrupación propia de las oficiales.
 - **24 de junio, 15 de agosto y 11 de octubre de 2027.** No son festivos en Alfafar según las fuentes consultadas. La fila del BOE sobre la sustitución del 15 de agosto no se pudo alinear con seguridad al leerla; las otras dos fuentes la excluyen.
 - **No consultado.** El artículo de ABC sobre los 40 años no fue accesible: solo se usa la nota de prensa. No se localizó el BOP con los festivos locales.
 
+## Fichas de tienda
+
+Fuente: la ficha individual de cada establecimiento en `https://www.cc-carrefour-alfafar.com/tiendas/<id>/`, las 37 leídas completas el **2 de diciembre de 2026**. Horarios, teléfonos, correos, webs y redes se copian tal cual (`src/data/stores.ts`, `STORES_VERIFIED_ON`).
+
+- **Descripciones.** No consta autorización para reproducir los textos: se redactan con palabras propias, conservando datos, cifras, marcas y afirmaciones (las comerciales se atribuyen a la marca: «se presenta como», «según la marca»). Cada ficha enlaza a la original. Sin descripción en la ficha oficial: El Marabino, Herbolario Navarro, Misako, Mister Minit, NM Complementos, Perfumarte, Urban Clean y You Mobile.
+- **Horarios.** Solo los publicados en cada ficha; no se aplica el horario general del centro. Belros es la única que publica «festivos de apertura» (10:00–22:00). Sin horario publicado: Loterías, Endesa, Feu Vert, Foster’s Hollywood, Herbolario Navarro, ONCE, Sould Park y Tecnotron. Ninguna ficha publica horarios especiales.
+- **Teléfono del hipermercado.** Su ficha en el directorio del centro da el 914 908 900; la de carrefour.es, el 963 886 641 (el que usa el resto de la web). La ficha muestra el primero, como su fuente, con una nota que explica la diferencia.
+- **Enlaces no publicados.** Google+ de Condiodo e Inside (servicio cerrado en 2019) y el Instagram de Tiendanimal, roto en la ficha («instagram.comtiendanimal»).
+- **Ajustes de forma.** Se quitan de las URL los parámetros de seguimiento o idioma (`?hl=es`, `?lang=es`, `?igsh=…`); el destino es el mismo. En la descripción de Feli Fashion se escriben las marcas con su nombre oficial (Thomas Sabo y Nautica; la ficha dice «Tomás Sabo» y «Náutica»).
+- **Categorías.** Se mantiene la reagrupación propia del directorio. La oficial difiere en algunos casos (Conforama figura en «servicios»; GAME, Orange, Bed’s y Tiendanimal, en «otros»).
+- **Fotografías.** Todas las fichas oficiales tienen una foto del local, pero no consta licencia: no se copian ni se enlazan. La única foto incorporada es la del hipermercado: un recorte de la foto exterior de 2020 de Ron Oliver (CC BY-SA 4.0), con fecha y crédito al pie. Las demás muestran un hueco con el logotipo hasta disponer de fotos autorizadas.
+
 ## Recursos gráficos
 
 | Recurso | Autoría y licencia | Cambios |
@@ -45,6 +57,8 @@ Las categorías de las tiendas son una reagrupación propia de las oficiales.
 | Logotipo (`public/images/logo.png`) | Marca de Carrefour. Archivo aportado por el promotor del proyecto | Versión sin márgenes transparentes, iconos y loader; forma, color y proporción intactos |
 | Logotipos de [Conforama](https://commons.wikimedia.org/wiki/File:Conforama_logo.svg), [Endesa](https://commons.wikimedia.org/wiki/File:Endesa.svg), [Orange](https://commons.wikimedia.org/wiki/File:Orange_logo.svg), [ONCE](https://commons.wikimedia.org/wiki/File:Logo_ONCE.svg), [Loterías](https://commons.wikimedia.org/wiki/File:Logotipo_de_Loter%C3%ADas_y_Apuestas_del_Estado.svg) y [GAME](https://commons.wikimedia.org/wiki/File:Logo_GAME_Store_Iberia.png) | Wikimedia Commons, dominio público (PD-textlogo). Siguen siendo marcas de sus titulares | GAME: WebP sin márgenes |
 | [Logotipo de Feu Vert](https://commons.wikimedia.org/wiki/File:2021_FV_LOGOTYPE_EXE_1000x1000px-02.png) | Carron-Fourt / Feu Vert, CC BY-SA 4.0 | WebP sin márgenes |
+| Foto de la ficha del hipermercado | Ron Oliver, CC BY-SA 4.0 (la misma foto exterior de 2020) | Recorte 3:2 de fachada y rótulos, sin personas ni matrículas |
+| Iconos de redes sociales (`SocialIcon.vue`) | Trazados del estilo de Lucide (ISC); las marcas pertenecen a sus titulares | — |
 | Gráfico de paneles | Original de este proyecto | — |
 
 ## Logotipo: autorización pendiente
