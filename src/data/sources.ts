@@ -62,7 +62,8 @@ export const scheduleSources: Source[] = [
 export const imageCredits: Source[] = [
   {
     id: 'ign',
-    label: 'Ortofotos 1956–2024 · CC BY 4.0 scne.es (IGN)',
+    label:
+      'Ortofotos 1956–2024 y plano de situación · CC BY 4.0 scne.es (IGN), recortadas; la de 2024, ajustada',
     url: 'https://pnoa.ign.es/',
   },
   {

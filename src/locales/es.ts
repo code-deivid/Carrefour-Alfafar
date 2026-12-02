@@ -404,8 +404,10 @@ const es = {
     mapTitle: 'Mapa',
     siteAlt:
       'Ortofoto de 2024 del centro y su aparcamiento, junto a la V-31, con un marcador sobre el edificio.',
-    siteCredit: 'Ortofoto de 2024: CC BY 4.0 scne.es (IGN), ajustada.',
-    mapConsent: 'El mapa interactivo es de OpenStreetMap, que recibirá tu dirección IP.',
+    siteCredit: 'Ortofoto 2024 · scne.es (IGN), CC BY 4.0, ajustada',
+    mapExternal: 'Carga contenido externo de OpenStreetMap.',
+    mapPrivacy: 'Privacidad',
+    mapAttribution: '© Colaboradores de OpenStreetMap',
     mapLoad: 'Mostrar el mapa interactivo',
     mapFrameTitle: 'Mapa de OpenStreetMap con la ubicación del centro',
     modesTitle: 'Elige cómo venir',

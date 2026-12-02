@@ -61,7 +61,7 @@ npm run test:e2e     # Playwright
 
 ## Loader
 
-`AppLoader.vue` se muestra solo en la primera carga, mientras se preparan la primera ruta y la tipografía. El logotipo se descubre desde el centro y, al terminar, el fondo se retira hacia arriba. Sin esperas artificiales y sin bloquear la página. Para revisarlo en desarrollo: `npm run dev` y abre `/?loader`.
+`AppLoader.vue` se muestra solo en la primera carga, mientras se preparan la primera ruta y la tipografía. El logotipo completo aparece con un fundido y una escala mínima; si la carga pasa de 0,4 s, asoma debajo una barra indeterminada (un segmento azul y otro rojo que la recorren). Al terminar, el blanco se funde y descubre la página. Sin esperas artificiales y sin bloquear la página. Para revisarlo en desarrollo: `npm run dev` y abre `/?loader`.
 
 ## Despliegue
 

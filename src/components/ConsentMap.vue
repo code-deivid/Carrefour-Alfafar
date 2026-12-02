@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import ExternalLink from '@/components/ExternalLink.vue'
 import SitePlan from '@/components/SitePlan.vue'
 import { center } from '@/data/center'
 
@@ -9,20 +10,32 @@ const isMapVisible = ref(false)
 
 <template>
   <div>
-    <iframe
-      v-if="isMapVisible"
-      class="map"
-      :src="center.mapEmbedUrl"
-      :title="$t('directions.mapFrameTitle')"
-      referrerpolicy="strict-origin-when-cross-origin"
-    />
+    <template v-if="isMapVisible">
+      <iframe
+        class="map"
+        :src="center.mapEmbedUrl"
+        :title="$t('directions.mapFrameTitle')"
+        referrerpolicy="strict-origin-when-cross-origin"
+      />
+      <p class="map-note">
+        <ExternalLink :href="center.mapCopyrightUrl" hide-icon>
+          {{ $t('directions.mapAttribution') }}
+        </ExternalLink>
+      </p>
+    </template>
     <template v-else>
       <SitePlan />
       <div class="consent">
         <button class="button button--outline" type="button" @click="isMapVisible = true">
           {{ $t('directions.mapLoad') }}
         </button>
-        <p class="consent__text">{{ $t('directions.mapConsent') }}</p>
+        <!-- Aviso breve antes de activar el mapa, con acceso a la política de privacidad. -->
+        <p class="map-note">
+          {{ $t('directions.mapExternal') }}
+          <ExternalLink :href="center.mapPrivacyUrl">{{
+            $t('directions.mapPrivacy')
+          }}</ExternalLink>
+        </p>
       </div>
     </template>
   </div>
@@ -42,13 +55,27 @@ const isMapVisible = ref(false)
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-sm) var(--space-lg);
+  gap: var(--space-xs) var(--space-md);
   margin-top: var(--space-md);
+}
 
-  &__text {
-    flex: 1 1 16rem;
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
+.map-note {
+  margin-top: var(--space-xs);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+
+  .consent & {
+    margin-top: 0;
+  }
+
+  :deep(a) {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+
+    &:hover {
+      color: var(--color-navy);
+    }
   }
 }
 </style>
