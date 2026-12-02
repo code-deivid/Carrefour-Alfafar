@@ -7,7 +7,6 @@ const es = {
     disclaimer:
       'Proyecto conceptual independiente desarrollado por code-deivid. No es una página oficial de Carrefour ni de Carmila.',
     newTab: '(se abre en una pestaña nueva)',
-    loading: 'Cargando',
   },
 
   nav: {
@@ -430,8 +429,9 @@ const es = {
       stores: 'Ver las tiendas',
       schedule: 'Consultar horarios',
       photoAlt:
-        'Mostrador de Liaopastel con pasteles y bollería expuestos y una dependienta atendiendo.',
-      photoCaption: 'Liaopastel, en la galería comercial del centro.',
+        'Una dependienta con polo rojo y delantal de Carrefour señala el camino a una clienta en la sección de frutas y verduras.',
+      photoCaption:
+        'Imagen ilustrativa. No es una fotografía documental del centro ni de su personal.',
     },
   },
 

@@ -54,29 +54,34 @@ test('el enlace de salto es el primer elemento con foco', async ({ page }) => {
   await expect(page.locator('main')).toBeFocused()
 })
 
-test('el loader aparece en la primera carga y no en los cambios de ruta', async ({ page }) => {
-  await page.addInitScript(() => {
-    const state = window as unknown as { loaderCount: number }
-    state.loaderCount = 0
-    new MutationObserver((mutations) => {
-      for (const { addedNodes } of mutations) {
-        for (const node of addedNodes) {
-          if (!(node instanceof Element)) continue
-          if (node.matches('.loader') || node.querySelector('.loader')) state.loaderCount += 1
-        }
-      }
-    }).observe(document, { childList: true, subtree: true })
-  })
-  const readLoaderCount = () =>
-    page.evaluate(() => (window as unknown as { loaderCount: number }).loaderCount)
-
-  await page.goto('/')
+test('el loader viene en el HTML, se retira al montar y no vuelve al navegar', async ({ page }) => {
+  const response = await page.goto('/')
+  expect(await response?.text()).toContain('id="app-loader"')
   await expect(page.locator('.loader')).toHaveCount(0)
-  expect(await readLoaderCount()).toBe(1)
+
+  await page.evaluate(() => {
+    const state = window as unknown as { loaderAdded: boolean }
+    state.loaderAdded = false
+    new MutationObserver(() => {
+      if (document.querySelector('.loader')) state.loaderAdded = true
+    }).observe(document.body, { childList: true, subtree: true })
+  })
 
   await page.locator('#main-menu').getByRole('link', { name: 'Horarios' }).click()
   await expect(page.locator('h1')).toHaveText('Horarios')
-  expect(await readLoaderCount()).toBe(1)
+  expect(
+    await page.evaluate(() => (window as unknown as { loaderAdded: boolean }).loaderAdded),
+  ).toBe(false)
+})
+
+test.describe('sin JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('el loader no tapa el aviso de noscript', async ({ page }) => {
+    await page.goto('/tiendas/beds')
+    await expect(page.locator('#app-loader')).toBeHidden()
+    await expect(page.getByRole('link', { name: 'cc-carrefour-alfafar.com' })).toBeVisible()
+  })
 })
 
 test('el idioma cambia toda la interfaz y se conserva', async ({ page }) => {

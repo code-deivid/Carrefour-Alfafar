@@ -9,7 +9,6 @@ const ca: MessageSchema = {
     disclaimer:
       'Projecte conceptual independent desenvolupat per code-deivid. No és una pàgina oficial de Carrefour ni de Carmila.',
     newTab: '(s’obri en una pestanya nova)',
-    loading: 'Carregant',
   },
 
   nav: {
@@ -430,8 +429,9 @@ const ca: MessageSchema = {
       stores: 'Veure les tendes',
       schedule: 'Consultar horaris',
       photoAlt:
-        'Taulell de Liaopastel amb pastissos i brioixeria exposats i una dependenta atenent.',
-      photoCaption: 'Liaopastel, a la galeria comercial del centre.',
+        'Una dependenta amb polo roig i davantal de Carrefour assenyala el camí a una clienta a la secció de fruites i verdures.',
+      photoCaption:
+        'Imatge il·lustrativa. No és una fotografia documental del centre ni del seu personal.',
     },
   },
 

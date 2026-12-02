@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import AppLoader from '@/components/AppLoader.vue'
 import { usePageMetadata } from '@/composables/usePageMetadata'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 
-const isLoading = ref(true)
 const router = useRouter()
 
 usePageMetadata()
@@ -14,15 +12,20 @@ usePageMetadata()
 const isLoaderPreview =
   import.meta.env.DEV && new URLSearchParams(window.location.search).has('loader')
 
-// El loader solo cubre la primera carga: desaparece en cuanto la ruta y la tipografía están listas.
+// Lo que dura la salida del loader (transition de .loader en index.html).
+const LOADER_LEAVE_MS = 300
+
+// El loader de index.html solo cubre la primera carga: se retira en cuanto la ruta y la
+// tipografía están listas, sin esperar a las imágenes. Las navegaciones internas no lo usan.
 onMounted(async () => {
-  if (isLoaderPreview) return
+  const loader = document.getElementById('app-loader')
+  if (!loader || isLoaderPreview) return
   await Promise.allSettled([router.isReady(), document.fonts.ready])
-  isLoading.value = false
+  loader.classList.add('loader--leaving')
+  window.setTimeout(() => loader.remove(), LOADER_LEAVE_MS)
 })
 </script>
 
 <template>
-  <AppLoader :visible="isLoading" />
   <DefaultLayout />
 </template>

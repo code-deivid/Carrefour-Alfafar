@@ -24,8 +24,154 @@
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="preload" href="/images/logo-mark.png" as="image" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!--
+      Loader inicial. Vive aquí, y no en un componente, para verse con el primer HTML,
+      antes de que llegue el JavaScript. Vue lo retira en App.vue cuando la primera ruta
+      está lista. Los colores son los de src/styles/_tokens.scss: el CSS de la app aún no
+      se ha cargado.
+    -->
+    <style>
+      .loader {
+        position: fixed;
+        z-index: 100;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #fff;
+        /* La página ya responde mientras el loader se retira. */
+        pointer-events: none;
+        transition: opacity 0.3s ease-out;
+      }
+
+      .loader__content {
+        display: grid;
+        justify-items: center;
+        gap: clamp(1.5rem, 4vw, 2rem);
+        width: clamp(7.5rem, 18vw, 10.5rem);
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* El logotipo completo, sin recortes: solo opacidad y una escala mínima. */
+      .loader__logo {
+        display: block;
+        width: 100%;
+        height: auto;
+        animation: loader-logo-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      /* Carga indeterminada: la barra solo asoma si la carga pasa de 0,4 s. */
+      .loader__bar {
+        position: relative;
+        width: 70%;
+        height: 3px;
+        overflow: hidden;
+        border-radius: 3px;
+        background: #e6f0f9;
+        animation: loader-fade-in 0.3s ease-out 0.4s both;
+      }
+
+      .loader__bar::before,
+      .loader__bar::after {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 40%;
+        border-radius: inherit;
+        transform: translateX(-100%);
+        animation: loader-sweep 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.4s infinite;
+      }
+
+      .loader__bar::before {
+        background: #005aa9;
+      }
+
+      /* El segmento rojo sale medio ciclo después del azul. */
+      .loader__bar::after {
+        background: #e30613;
+        animation-delay: 1.2s;
+      }
+
+      .loader__label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      /* Salida: el blanco se funde y descubre la página. */
+      .loader--leaving {
+        opacity: 0;
+      }
+
+      .loader--leaving .loader__content {
+        transform: scale(1.03);
+      }
+
+      @keyframes loader-logo-in {
+        from {
+          opacity: 0;
+          transform: scale(0.96);
+        }
+      }
+
+      @keyframes loader-fade-in {
+        from {
+          opacity: 0;
+        }
+      }
+
+      /* La pista mide 2,5 segmentos: entra por la izquierda y sale por la derecha. */
+      @keyframes loader-sweep {
+        to {
+          transform: translateX(250%);
+        }
+      }
+
+      /* Con movimiento reducido el logotipo solo se funde y no hay barra. */
+      @media (prefers-reduced-motion: reduce) {
+        .loader__logo {
+          animation-name: loader-fade-in;
+        }
+
+        .loader__bar {
+          display: none;
+        }
+
+        .loader--leaving .loader__content {
+          transform: none;
+        }
+      }
+    </style>
+    <!-- Sin JavaScript nadie retiraría el loader: se oculta y queda el aviso de <noscript>. -->
+    <noscript
+      ><style>
+        .loader {
+          display: none;
+        }
+      </style></noscript
+    >
+    <script>
+      // Si el JavaScript de la app no llega a cargar, el loader tampoco debe tapar la página.
+      addEventListener(
+        'error',
+        (event) => {
+          if (event.target instanceof HTMLScriptElement)
+            document.getElementById('app-loader')?.remove()
+        },
+        true,
+      )
+    </script>
   </head>
   <body>
+    <div id="app-loader" class="loader" role="status">
+      <div class="loader__content">
+        <img class="loader__logo" src="/images/logo-mark.png" width="435" height="288" alt="" />
+        <span class="loader__bar" aria-hidden="true"></span>
+      </div>
+      <span class="loader__label">Cargando</span>
+    </div>
     <div id="app"></div>
     <noscript>
       Esta web necesita JavaScript. Información oficial del centro:
