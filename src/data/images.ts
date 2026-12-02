@@ -39,6 +39,7 @@ export const images = {
   albufera: createImageAsset('albufera', 2000, 833),
   aerialSite: createImageAsset('aerial-site', 1500, 1000),
   aerialBefore: createAerialImage(1956),
+  aerialCenter: createAerialImage(1998),
   aerialAfter: createAerialImage(2024),
 }
 
@@ -48,7 +49,7 @@ export const images = {
  */
 export const aerialViews = [
   { id: 'y1956', label: '1956–57', image: images.aerialBefore },
-  { id: 'y1998', label: '1997–98', image: createAerialImage(1998) },
+  { id: 'y1998', label: '1997–98', image: images.aerialCenter },
   { id: 'y2003', label: '1997–2003', image: createAerialImage(2003) },
   { id: 'y2008', label: '2008', image: createAerialImage(2008) },
   { id: 'y2024', label: '2024', image: images.aerialAfter },

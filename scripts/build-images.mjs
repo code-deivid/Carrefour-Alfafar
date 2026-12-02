@@ -1,6 +1,6 @@
 // Genera las imágenes derivadas a partir de media/originals y del logotipo.
 // Uso: npm run images
-import { mkdir, rm } from 'node:fs/promises'
+import { mkdir, readdir, rm } from 'node:fs/promises'
 import sharp from 'sharp'
 import { HERO_CROP, heroMask } from './hero-mask.mjs'
 
@@ -148,3 +148,13 @@ await sharp({ create: { ...OG_SIZE, channels: 3, background: BRAND_BLUE } })
   .withExif({ IFD0: { Copyright: EXTERIOR_CREDIT } })
   .jpeg({ quality: 82 })
   .toFile('public/og-image.jpg')
+
+// Logotipos de tiendas en PNG: sin márgenes y en WebP. Los SVG se usan tal cual.
+const STORE_SOURCE_DIR = `${SOURCE_DIR}/stores`
+for (const file of await readdir(STORE_SOURCE_DIR)) {
+  await sharp(`${STORE_SOURCE_DIR}/${file}`)
+    .trim()
+    .resize({ width: 480, withoutEnlargement: true })
+    .webp({ quality: 88 })
+    .toFile(`src/assets/stores/${file.replace(/\.\w+$/, '.webp')}`)
+}

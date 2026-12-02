@@ -23,13 +23,17 @@ rounded:
 
 **Idea.** El libro del 50 aniversario: la cifra enorme como cubierta, el edificio real recortado sobre azul y capítulos a gran escala. Se exploraron tres primeras pantallas (plano celeste, azul pleno con duotono y corte diagonal); se eligió la portada de libro con el azul pleno, que es la más reconocible.
 
-**Color.** El azul lleno se reserva para la portada, 1976 y 2026; el azul marino, para la DANA y el aviso legal; el celeste, para servicios, accesos y pie. Rojo solo para llegar al centro («Cómo llegar» y Google Maps), el estado activo y algún hover. El resto es blanco.
+**Color.** El azul lleno se reserva para la portada, 2026 y los filtros activos; el azul marino, para la DANA y el aviso legal; el celeste, para servicios, accesos y pie. Rojo solo para llegar al centro («Cómo llegar» y Google Maps), el estado activo y algún hover. El resto es blanco.
 
-**Tipografía.** Red Hat Display 650–800 en títulos, años y horas (tracking mínimo −0,04em); Red Hat Text para leer. Las cifras «50 años» y los años de los capítulos funcionan como imagen y superan el tope de 6rem del resto de títulos. Cifras tabulares en horarios.
+**Tipografía.** Red Hat Display 650–800 en títulos, años y horas (tracking mínimo −0,04em); Red Hat Text para leer. Solo «50 años» funciona como imagen y supera el tope de 6rem; en la historia manda el título y el año es una etiqueta (máximo 2,125rem). Cifras tabulares en horarios.
 
-**Forma.** Radio de 6px, sin sombras, degradados ni tarjetas. Líneas finas y una línea marina de 2px al inicio de cada lista.
+**Forma.** Radio de 6px, sin sombras ni degradados. Tarjetas solo en el directorio de tiendas. Líneas finas y una línea marina de 2px al inicio de cada lista.
 
-**Composición.** Cada sección tiene la suya: portada a sangre, horas en filas, foto y regla de años, directorio en dos columnas, servicios en texto corrido, tres fechas sobre marino, plano con marcador. En la historia, 1976 llena el ancho, 2016 se lee en frases, 2024 calla, 2025 es un titular y 2026 recupera el edificio de la portada.
+**Composición.** Cada sección tiene la suya: portada a sangre, horas en filas, foto y regla de años, rótulos de tiendas en rejilla, servicios en texto corrido, tres fechas sobre marino, plano con marcador. En la historia, 1976 llena el ancho, 2016 se lee en frases, 2024 calla, 2025 es un titular y 2026 recupera el edificio de la portada.
+
+**Directorio.** Rejilla de 1, 2, 3 o 4 columnas con el hipermercado destacado. Los logotipos caben en una caja del 60 × 48 % sobre blanco, con `object-fit: contain`; el rótulo tipográfico va sobre gris muy claro. En móvil la tarjeta es horizontal y usa iniciales.
+
+**Historia.** Carril de 8,5rem con el año fijo y contenido a la derecha; composiciones `split`, `opening`, `headline`, `quiet` y `closing`. Las fuentes se pliegan. La cronología fija marca un solo año con una etiqueta roja que rodea la cifra y muestra el título del hito (`useActiveMilestone`).
 
 **Movimiento.** Loader, subida de la fachada, descubrimiento de fotos al desplazarse, apertura del comparador, menú y filtros. Solo CSS y transiciones de Vue; todo respeta `prefers-reduced-motion`.
 

@@ -51,6 +51,8 @@ npm run test:e2e     # Playwright
 
 **Foto de portada.** Es un recorte con transparencia de `exterior-2020.jpg`: la silueta está en `scripts/hero-mask.mjs`. Para usar otra foto, genera `hero-2020-ANCHO.webp` desde `build-images.mjs` (PNG con fondo transparente, o una foto horizontal opaca), ajusta las medidas en `src/data/images.ts` y los textos de `home.hero`. El diseño de `HomeHero.vue` no cambia.
 
+**Logotipos de tiendas.** Guarda el archivo en `src/assets/stores` con el id de la tienda (`misako.svg`, `.webp` o `.png`) y aparece en `/tiendas` y en la portada. Sin archivo, `StoreSign.vue` muestra un rótulo con el nombre. Los PNG con márgenes se dejan en `media/originals/stores` y se convierten con `npm run images`.
+
 **Logotipo.** Sustituye `public/images/logo.png` (se conserva intacto) y ejecuta `npm run images`: se regeneran `logo-mark.png` sin márgenes, `favicon.png`, `apple-touch-icon.png` y `og-image.jpg`. Todas las apariciones usan `BrandLogo.vue`. Si cambia la proporción, actualiza sus medidas ahí.
 
 ## Loader

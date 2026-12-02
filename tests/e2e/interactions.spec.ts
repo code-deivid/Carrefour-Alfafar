@@ -105,9 +105,39 @@ test.describe('directorio de tiendas', () => {
     )
   })
 
-  test('ofrece quitar los filtros cuando no hay resultados', async ({ page }) => {
+  test('limpia la búsqueda y la categoría a la vez', async ({ page }) => {
+    await page.goto('/tiendas?q=o&categoria=technology')
+    await page.getByRole('button', { name: 'Limpiar filtros' }).click()
+    await expect(page.locator('.store')).toHaveCount(37)
+    await expect(page).toHaveURL('/tiendas')
+    await expect(page.getByRole('button', { name: 'Limpiar filtros' })).toBeHidden()
+  })
+
+  test('cada tienda tiene logotipo sin deformar o rótulo con su nombre', async ({ page }) => {
+    await page.goto('/tiendas')
+    await expect(page.locator('.store')).toHaveCount(37)
+    await expect(page.locator('.sign__logo, .sign__name')).toHaveCount(37)
+    const logos = page.locator('.sign__logo')
+    for (const logo of await logos.all()) {
+      await logo.scrollIntoViewIfNeeded()
+      await expect(logo).toHaveCSS('object-fit', 'contain')
+      await expect
+        .poll(() => logo.evaluate((image: HTMLImageElement) => image.naturalWidth))
+        .toBeGreaterThan(0)
+    }
+    const cutNames = await page
+      .locator('.sign__name')
+      .evaluateAll((names) =>
+        names
+          .filter((name) => name.scrollWidth > (name.parentElement?.clientWidth ?? 0))
+          .map((name) => name.textContent),
+      )
+    expect(cutNames).toEqual([])
+  })
+
+  test('ofrece ver todas las tiendas cuando no hay resultados', async ({ page }) => {
     await page.goto('/tiendas?q=zzz')
-    await page.getByRole('button', { name: 'Quitar filtros' }).click()
+    await page.getByRole('button', { name: 'Ver todas las tiendas' }).click()
     await expect(page.locator('.store')).toHaveCount(37)
   })
 })
@@ -171,6 +201,42 @@ test('los años de la portada llevan a su capítulo', async ({ page }) => {
   await expect(page.getByText('235', { exact: true })).toBeVisible()
   await expect(page.locator('#hito-fortyYears')).toBeInViewport()
 })
+
+for (const width of [390, 1440]) {
+  test(`la cronología marca un único año a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/historia')
+    const activeYear = page.locator('.years__link[aria-current]')
+    await expect(activeYear).toHaveText('1976')
+
+    // Al elegir un año.
+    for (const year of ['2000', '2016', '2024', '2025', '2026']) {
+      await page.locator('.years__link', { hasText: year }).click()
+      await expect(activeYear).toHaveText(year)
+      await expect(page.locator('.milestone--active .milestone__year')).toHaveText(year)
+      // El título queda visible por debajo de la cronología fija.
+      const bar = await page.locator('.years').boundingBox()
+      const title = await page.locator('.milestone--active .milestone__title').boundingBox()
+      expect(title?.y ?? 0).toBeGreaterThanOrEqual((bar?.y ?? 0) + (bar?.height ?? 0))
+      await expect(page.locator('.milestone--active .milestone__title')).toBeInViewport()
+    }
+
+    // Al desplazarse justo después, sin saltos ni años repetidos.
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    await page.mouse.wheel(0, 1)
+    const seen: string[] = []
+    const height = await page.evaluate(() => document.body.scrollHeight)
+    for (let top = 0; top < height; top += 300) {
+      await page.mouse.wheel(0, 300)
+      await page.waitForTimeout(60)
+      await expect(activeYear).toHaveCount(1)
+      const year = (await activeYear.innerText()).trim()
+      if (seen.at(-1) !== year) seen.push(year)
+    }
+    expect(seen).toEqual(['1976', '2000', '2016', '2024', '2025', '2026'])
+  })
+}
 
 test('copia la dirección', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])

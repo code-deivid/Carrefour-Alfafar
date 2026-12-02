@@ -184,6 +184,9 @@ export const stores: Store[] = [
   },
 ]
 
+/** Tienda que encabeza el directorio. */
+export const ANCHOR_STORE_ID = 'hipermercado-carrefour'
+
 /** Orden en el que se muestran los filtros. */
 export const storeCategories: StoreCategory[] = [
   'food',
@@ -199,16 +202,16 @@ export const storeCategories: StoreCategory[] = [
 const FEATURED_STORE_IDS = [
   'hipermercado-carrefour',
   'conforama',
-  'tiendanimal',
   'fosters-hollywood',
   'game',
+  'tiendanimal',
+  'feu-vert',
   'misako',
-  'inside',
+  'orange',
   'herbolario-navarro',
+  'administracion-de-loterias',
   'liaopastel',
   'mioptico',
-  'feu-vert',
-  'manneken-pis',
 ]
 
 export const featuredStores = FEATURED_STORE_IDS.flatMap(

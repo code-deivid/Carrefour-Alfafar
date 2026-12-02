@@ -7,6 +7,7 @@ import HistoryYearNav from '@/components/history/HistoryYearNav.vue'
 import SolarPanels from '@/components/history/SolarPanels.vue'
 import PageHeading from '@/components/PageHeading.vue'
 import ResponsiveImage from '@/components/ResponsiveImage.vue'
+import { useActiveMilestone } from '@/composables/useActiveMilestone'
 import { milestones } from '@/data/history'
 import { images } from '@/data/images'
 import type { MilestoneLayout } from '@/types'
@@ -15,9 +16,10 @@ const layouts: Record<string, MilestoneLayout> = {
   opening: 'opening',
   dana: 'quiet',
   reopening: 'headline',
-  energy: 'title',
   fiftyYears: 'closing',
 }
+
+const { activeMilestone, goTo } = useActiveMilestone()
 </script>
 
 <template>
@@ -33,9 +35,25 @@ const layouts: Record<string, MilestoneLayout> = {
     </section>
 
     <div>
-      <HistoryYearNav />
+      <HistoryYearNav :active="activeMilestone" @select="goTo" />
       <template v-for="milestone in milestones" :key="milestone.id">
-        <HistoryMilestone :milestone="milestone" :layout="layouts[milestone.id]">
+        <HistoryMilestone
+          :milestone="milestone"
+          :layout="layouts[milestone.id]"
+          :active="milestone.id === activeMilestone.id"
+        >
+          <template v-if="milestone.id === 'opening'" #media>
+            <figure class="plate">
+              <ResponsiveImage
+                class="plate__image"
+                :image="images.aerialCenter"
+                :alt="$t('aerial.viewAlt', { year: '1997–98' })"
+                sizes="(min-width: 1024px) 45vw, 130vw"
+              />
+              <figcaption class="photo-credit">{{ $t('history.openingPhoto') }}</figcaption>
+            </figure>
+          </template>
+
           <div v-if="milestone.id === 'carrefour'" class="flights">
             <h3 class="flights__title">{{ $t('history.flights.title') }}</h3>
             <AerialTimeline />
@@ -67,12 +85,9 @@ const layouts: Record<string, MilestoneLayout> = {
             class="exterior__image"
             :image="images.exterior"
             :alt="$t('history.exterior.alt')"
-            sizes="(min-width: 1024px) 85vw, 150vw"
+            sizes="(min-width: 1024px) 90vw, 150vw"
           />
-          <figcaption>
-            <strong class="exterior__year">2020</strong>
-            <span class="photo-credit">{{ $t('history.exterior.caption') }}</span>
-          </figcaption>
+          <figcaption class="photo-credit">{{ $t('history.exterior.caption') }}</figcaption>
         </figure>
       </template>
     </div>
@@ -112,23 +127,25 @@ const layouts: Record<string, MilestoneLayout> = {
   }
 }
 
-.exterior {
-  display: grid;
-  gap: var(--space-xs) var(--space-xl);
-  padding-bottom: clamp(3.5rem, 2rem + 5vw, 7.5rem);
-
+.plate {
   @include from('lg') {
-    grid-template-columns: 2.2fr 1fr;
-    align-items: end;
+    grid-row: 1 / 3;
+    grid-column: 2;
   }
 
-  &__year {
-    display: block;
-    color: var(--color-navy);
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: 750;
+  &__image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    object-fit: cover;
+    object-position: 60% 50%;
+
+    @include reveal-on-scroll;
   }
+}
+
+.exterior {
+  padding-bottom: clamp(3.5rem, 2rem + 6vw, 8rem);
 
   // El encuadre se centra en la cubierta.
   &__image {
@@ -141,8 +158,15 @@ const layouts: Record<string, MilestoneLayout> = {
     @include reveal-on-scroll;
 
     @include from('md') {
-      aspect-ratio: 3 / 2;
+      aspect-ratio: 2 / 1;
     }
+  }
+}
+
+.plate,
+.exterior {
+  .photo-credit {
+    margin-top: var(--space-sm);
   }
 }
 
@@ -186,7 +210,7 @@ const layouts: Record<string, MilestoneLayout> = {
 }
 
 .flights {
-  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
 
   &__title {
     margin-bottom: var(--space-md);

@@ -11,7 +11,7 @@ Mode: Persuade. Scope: second iteration, replacement visual world for the whole 
 
 ## Direction contract
 
-THESIS: the corporate 50th-anniversary book. The number is the cover, the real building stands under it. Refuses the stock-photo hero, the card grid and the previous furrow motif.
+THESIS: the corporate 50th-anniversary book. The number is the cover, the real building stands under it. Refuses the stock-photo hero, generic feature-card grids and the previous furrow motif.
 
 OWN-WORLD: flat full blue, navy, pale sky and white; Red Hat Display at poster scale; years and hours set as graphics; hairlines and one 2px navy rule per list; 6px radius; red only for the main action and active state; logo always on white or sky.
 

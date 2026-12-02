@@ -43,8 +43,10 @@ Las categorías de las tiendas son una reagrupación propia de las oficiales.
 | Red Hat Display y Red Hat Text | Red Hat, SIL OFL 1.1 | — |
 | Lucide | ISC | — |
 | Logotipo (`public/images/logo.png`) | Marca de Carrefour. Archivo aportado por el promotor del proyecto | Versión sin márgenes transparentes, iconos y loader; forma, color y proporción intactos |
+| Logotipos de [Conforama](https://commons.wikimedia.org/wiki/File:Conforama_logo.svg), [Endesa](https://commons.wikimedia.org/wiki/File:Endesa.svg), [Orange](https://commons.wikimedia.org/wiki/File:Orange_logo.svg), [ONCE](https://commons.wikimedia.org/wiki/File:Logo_ONCE.svg), [Loterías](https://commons.wikimedia.org/wiki/File:Logotipo_de_Loter%C3%ADas_y_Apuestas_del_Estado.svg) y [GAME](https://commons.wikimedia.org/wiki/File:Logo_GAME_Store_Iberia.png) | Wikimedia Commons, dominio público (PD-textlogo). Siguen siendo marcas de sus titulares | GAME: WebP sin márgenes |
+| [Logotipo de Feu Vert](https://commons.wikimedia.org/wiki/File:2021_FV_LOGOTYPE_EXE_1000x1000px-02.png) | Carron-Fourt / Feu Vert, CC BY-SA 4.0 | WebP sin márgenes |
 | Gráfico de paneles | Original de este proyecto | — |
 
 ## Logotipo: autorización pendiente
 
-Disponer del archivo **no implica autorización**. El uso del logotipo está pendiente de permiso de Carrefour; si no se concede, hay que retirarlo antes de publicar. No se usan logotipos de Carmila ni de las tiendas. La foto exterior es anterior a la DANA y así se indica.
+Disponer del archivo **no implica autorización**. El uso del logotipo está pendiente de permiso de Carrefour; si no se concede, hay que retirarlo antes de publicar. No se usan logotipos de Carmila. Los de las tiendas identifican a cada establecimiento y solo se incluyen los que tienen licencia libre; los del directorio oficial no se han copiado. Que un archivo sea libre de derechos de autor no elimina la protección de la marca: conviene revisarlo antes de publicar. La foto exterior es anterior a la DANA y así se indica.

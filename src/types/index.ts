@@ -47,7 +47,7 @@ export type MilestoneId =
   'opening' | 'carrefour' | 'fortyYears' | 'dana' | 'reopening' | 'energy' | 'fiftyYears'
 
 /** Composición de cada capítulo de la historia. */
-export type MilestoneLayout = 'split' | 'opening' | 'quiet' | 'headline' | 'title' | 'closing'
+export type MilestoneLayout = 'split' | 'opening' | 'quiet' | 'headline' | 'closing'
 
 export interface Milestone {
   id: MilestoneId

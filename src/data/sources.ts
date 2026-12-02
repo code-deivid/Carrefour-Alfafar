@@ -71,6 +71,11 @@ export const imageCredits: Source[] = [
     url: 'https://commons.wikimedia.org/wiki/File:Supermarket_lines_in_Alfafar,_Spain.jpg',
   },
   {
+    id: 'feuVert',
+    label: 'Logotipo de Feu Vert · Carron-Fourt, CC BY-SA 4.0',
+    url: 'https://commons.wikimedia.org/wiki/File:2021_FV_LOGOTYPE_EXE_1000x1000px-02.png',
+  },
+  {
     id: 'albufera',
     label: 'L’Albufera, 2015 · lach_n, CC BY 2.0',
     url: 'https://commons.wikimedia.org/wiki/File:Albufera_Rice_Paddy_2.jpg',

@@ -53,11 +53,11 @@ const formatNumber = useFormattedNumber()
 <style scoped lang="scss">
 .figures {
   display: grid;
-  gap: var(--space-lg) clamp(2rem, 5vw, 5rem);
-  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+  gap: var(--space-lg) clamp(2rem, 4vw, 4.5rem);
+  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
 
   @include from('lg') {
-    grid-template-columns: 2.1fr 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 
   strong {
@@ -68,20 +68,19 @@ const formatNumber = useFormattedNumber()
   }
 
   &__lead {
-    max-width: 18ch;
+    max-width: 22ch;
     color: var(--color-navy);
     font-family: var(--font-display);
-    font-size: clamp(2.125rem, 1.2rem + 4.2vw, 5rem);
-    font-weight: 650;
-    line-height: 1.06;
-    letter-spacing: -0.035em;
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
 
   &__details {
     display: grid;
-    align-content: end;
+    align-content: start;
     gap: var(--space-md);
-    font-size: var(--text-lg);
   }
 
   &__note {
@@ -95,9 +94,10 @@ const formatNumber = useFormattedNumber()
 .popup {
   display: grid;
   gap: var(--space-md) clamp(2rem, 5vw, 5rem);
-  margin-top: clamp(3.5rem, 2rem + 5vw, 7rem);
-  padding-top: var(--space-xl);
-  border-top: 2px solid var(--color-navy);
+  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+  border-radius: var(--radius);
+  background: var(--color-sky);
 
   @include from('lg') {
     grid-template-columns: 1fr 1fr;
@@ -106,7 +106,7 @@ const formatNumber = useFormattedNumber()
   &__title {
     max-width: 16ch;
     color: var(--color-navy);
-    font-size: var(--text-3xl);
+    font-size: var(--text-2xl);
   }
 
   &__text {
@@ -119,18 +119,15 @@ const formatNumber = useFormattedNumber()
 
     @include from('lg') {
       grid-template-columns: repeat(3, auto);
-      justify-content: space-between;
+      justify-content: start;
       gap: var(--space-lg);
       grid-column: 1 / -1;
     }
 
     li {
       padding-block: 0.4rem;
-      color: var(--color-blue);
-      font-family: var(--font-display);
-      font-size: var(--text-xl);
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      color: var(--color-navy);
+      font-weight: 600;
     }
   }
 }

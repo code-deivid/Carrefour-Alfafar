@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import ResponsiveImage from '@/components/ResponsiveImage.vue'
 import { aerialViews } from '@/data/images'
 
-const activeId = ref('y1998')
+const activeId = ref('y2003')
 // Cada ortofoto se descarga la primera vez que se elige.
 const visitedIds = ref(new Set([activeId.value]))
 
@@ -90,39 +90,37 @@ function selectView(id: string) {
   }
 
   &__controls {
-    display: grid;
-    grid-template-columns: repeat(5, auto);
-
-    @include from('md') {
-      grid-template-columns: repeat(5, 1fr);
-    }
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-md);
   }
 
   &__year {
-    min-height: 3.5rem;
-    padding: 0;
-    border: 0;
-    border-top: 3px solid var(--color-border);
-    background: transparent;
-    color: var(--color-text-muted);
-    font-family: var(--font-display);
-    font-size: clamp(0.8125rem, 0.5rem + 1.6vw, 1.625rem);
+    min-height: 2.75rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-white);
+    color: var(--color-text);
+    font-size: var(--text-sm);
     font-weight: 600;
-    white-space: nowrap;
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
-    text-align: left;
+    white-space: nowrap;
     transition:
-      color 0.2s,
-      border-color 0.2s;
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
 
     &:hover {
+      border-color: var(--color-blue);
       color: var(--color-blue);
     }
 
     &[aria-pressed='true'] {
-      border-color: var(--color-red);
-      color: var(--color-navy);
+      border-color: var(--color-blue);
+      background: var(--color-blue);
+      color: var(--color-white);
     }
   }
 

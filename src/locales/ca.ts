@@ -140,6 +140,8 @@ const ca: MessageSchema = {
       'Abans de ser un hipermercat va ser horta. Esta és la història del lloc, des de l’aire i any rere any.',
     yearsLabel: 'Anys',
     sourcesLabel: 'Fonts',
+    openingPhoto:
+      'El centre en el vol de 1997–98, la imatge més antiga d’esta sèrie en què ja apareix. CC BY 4.0 scne.es (IGN).',
     prologue: {
       title: 'Abans, l’horta',
       text: 'Arrossega la línia: a un costat, els camps del vol de 1956–57; a l’altre, el centre en 2024.',
@@ -170,7 +172,7 @@ const ca: MessageSchema = {
       },
       energy: {
         title: 'L’energia de la coberta',
-        text: 'També en 2025, Carrefour anuncia a Alfafar un sistema de bateries de {battery} kWh connectat a la planta fotovoltaica de la coberta.',
+        text: 'També en 2025, Carrefour anuncia a Alfafar un sistema de bateries de {battery}\u00a0kWh connectat a la planta fotovoltaica de la coberta.',
       },
       fiftyYears: {
         title: 'Cinquanta anys',
@@ -206,19 +208,22 @@ const ca: MessageSchema = {
 
   stores: {
     title: 'Tendes',
-    intro: '{count} establiments, amb l’horari que publica cada fitxa oficial.',
+    intro: '{count} establiments, de l’hipermercat a l’òptica, en un mateix directori.',
     searchLabel: 'Busca per nom',
-    searchPlaceholder: 'Per exemple, Conforama',
+    searchPlaceholder: 'Busca una tenda',
     filterLabel: 'Filtra per categoria',
     all: 'Totes',
     results: 'Cap establiment | 1 establiment | {count} establiments',
-    emptyTitle: 'No hi ha cap tenda amb eixos criteris.',
+    emptyTitle: 'Cap tenda coincidix amb la teua busca.',
     emptyText: 'Prova amb un altre nom o lleva els filtres.',
-    reset: 'Lleva els filtres',
+    reset: 'Neteja els filtres',
+    showAll: 'Mira totes les tendes',
+    searchEverywhere: 'Busca en totes les categories',
+    logoNote:
+      'Els logotips pertanyen als seus titulars; si no n’hi ha un d’ús lliure, es mostra el nom.',
     officialPage: 'Fitxa oficial',
     website: 'Web',
-    hoursUnknown: 'Horari no publicat en la fitxa',
-    note: 'Horaris copiats de la fitxa oficial de cada establiment el {date}. Els diumenges i festius poden variar.',
+    note: 'Horaris copiats de la fitxa oficial de cada establiment el {date}; si no apareixen, és que la fitxa no els publica. Els diumenges i festius poden variar.',
     categories: {
       food: 'Alimentació',
       fashion: 'Moda i complements',
@@ -230,8 +235,8 @@ const ca: MessageSchema = {
       services: 'Serveis',
     },
     days: {
-      mondayToSaturday: 'De dilluns a dissabte',
-      mondayToFriday: 'De dilluns a divendres',
+      mondayToSaturday: 'Dl. a ds.',
+      mondayToFriday: 'Dl. a dv.',
       saturday: 'Dissabte',
     },
   },

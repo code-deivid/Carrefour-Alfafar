@@ -1,41 +1,31 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
 import { milestoneYears } from '@/data/history'
+import type { Milestone } from '@/types'
 
-const activeYear = ref<number | null>(null)
-let observer: IntersectionObserver | undefined
-
-// Se marca el año del capítulo que cruza el centro de la pantalla.
-onMounted(() => {
-  observer = new IntersectionObserver(
-    (entries) => {
-      for (const { isIntersecting, target } of entries) {
-        const year = Number(target.getAttribute('data-year'))
-        if (isIntersecting) activeYear.value = year
-        else if (activeYear.value === year) activeYear.value = null
-      }
-    },
-    { rootMargin: '-50% 0px -50% 0px' },
-  )
-  for (const chapter of document.querySelectorAll('[data-year]')) observer.observe(chapter)
-})
-onUnmounted(() => observer?.disconnect())
+defineProps<{ active: Milestone }>()
+const emit = defineEmits<{ select: [milestone: Milestone] }>()
 </script>
 
 <template>
   <nav class="years" :aria-label="$t('history.yearsLabel')">
-    <ul class="years__list container">
-      <li v-for="{ id, year } in milestoneYears" :key="id">
-        <RouterLink
-          class="years__link"
-          :class="{ 'years__link--active': year === activeYear }"
-          :to="{ hash: `#hito-${id}` }"
-          :aria-current="year === activeYear ? 'true' : undefined"
-        >
-          {{ year }}
-        </RouterLink>
-      </li>
-    </ul>
+    <div class="years__inner container">
+      <p class="years__current" aria-hidden="true">
+        {{ $t(`history.milestones.${active.id}.title`) }}
+      </p>
+      <ul class="years__list">
+        <li v-for="milestone in milestoneYears" :key="milestone.id">
+          <RouterLink
+            class="years__link"
+            :class="{ 'years__link--active': milestone.year === active.year }"
+            :to="{ hash: `#hito-${milestone.id}` }"
+            :aria-current="milestone.year === active.year ? 'location' : undefined"
+            @click="emit('select', milestone)"
+          >
+            <span class="years__label">{{ milestone.year }}</span>
+          </RouterLink>
+        </li>
+      </ul>
+    </div>
   </nav>
 </template>
 
@@ -47,34 +37,77 @@ onUnmounted(() => observer?.disconnect())
   background: var(--color-white);
   box-shadow: 0 1px 0 var(--color-border);
 
+  &__inner {
+    display: grid;
+
+    @include from('lg') {
+      grid-template-columns: 1fr auto;
+      gap: var(--space-xl);
+      align-items: center;
+      min-height: 4rem;
+    }
+  }
+
+  // El título del hito acompaña al año activo.
+  &__current {
+    padding-top: 0.5rem;
+    overflow: hidden;
+    color: var(--color-navy);
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    @include from('lg') {
+      padding-top: 0;
+      font-size: 1.1875rem;
+    }
+  }
+
   &__list {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    @include from('lg') {
+      gap: var(--space-xs);
+    }
   }
 
   &__link {
     display: grid;
-    align-items: center;
+    place-items: center;
     min-height: 3rem;
-    border-bottom: 3px solid transparent;
     color: var(--color-text-muted);
     font-family: var(--font-display);
-    font-size: clamp(0.9375rem, 0.8rem + 0.6vw, 1.1875rem);
-    font-weight: 650;
+    font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.0625rem);
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
     text-decoration: none;
-    transition:
-      color 0.25s,
-      border-color 0.25s;
 
     &:hover {
       color: var(--color-blue);
     }
+  }
 
-    &--active {
-      border-color: var(--color-red);
-      color: var(--color-navy);
+  // La marca rodea solo la cifra: nunca llega a los años vecinos.
+  &__label {
+    padding: 0.25rem 0.3rem;
+    border-radius: var(--radius);
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+
+    @include from('md') {
+      padding: 0.35rem 0.85rem;
     }
+  }
+
+  &__link--active .years__label {
+    background: var(--color-red);
+    color: var(--color-white);
+    font-weight: 800;
   }
 }
 </style>

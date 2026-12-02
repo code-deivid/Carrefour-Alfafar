@@ -35,7 +35,9 @@ export function useStoreFilters() {
     filterStores(sortedStores, { query: query.value, category: category.value }),
   )
 
+  const hasFilters = computed(() => query.value !== '' || category.value !== null)
+
   const resetFilters = () => updateQuery({ q: '', categoria: '' })
 
-  return { query, category, filteredStores, resetFilters }
+  return { query, category, filteredStores, hasFilters, resetFilters }
 }

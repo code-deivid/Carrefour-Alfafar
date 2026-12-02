@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import StoreSign from '@/components/stores/StoreSign.vue'
 import { featuredStores, stores } from '@/data/stores'
 </script>
 
@@ -13,11 +14,11 @@ import { featuredStores, stores } from '@/data/stores'
       </div>
 
       <ul class="directory__list">
-        <li v-for="store in featuredStores" :key="store.id" class="directory__entry">
+        <li v-for="store in featuredStores" :key="store.id">
           <RouterLink class="directory__store" :to="{ path: '/tiendas', query: { q: store.name } }">
-            {{ store.name }}
+            <StoreSign :store="store" />
+            <span class="visually-hidden">{{ store.name }}</span>
           </RouterLink>
-          <span class="directory__category">{{ $t(`stores.categories.${store.category}`) }}</span>
         </li>
       </ul>
     </div>
@@ -35,51 +36,33 @@ import { featuredStores, stores } from '@/data/stores'
     margin-bottom: var(--space-xl);
   }
 
-  // Como el directorio rotulado de la entrada de un centro comercial.
   &__list {
-    border-top: 2px solid var(--color-navy);
-
-    @include from('lg') {
-      columns: 2;
-      column-gap: clamp(3rem, 6vw, 7rem);
-    }
-  }
-
-  &__entry {
     display: grid;
-    padding-block: clamp(0.65rem, 0.4rem + 0.6vw, 1rem);
-    border-bottom: 1px solid var(--color-border);
-    break-inside: avoid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
 
     @include from('md') {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-md);
-      align-items: baseline;
+    }
+
+    @include from('lg') {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
     }
   }
 
   &__store {
-    justify-self: start;
-    color: var(--color-navy);
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.375rem);
-    font-weight: 750;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
     text-decoration: none;
-    transition:
-      color 0.2s,
-      translate 0.35s var(--ease-out);
+    transition: border-color 0.25s;
 
     &:hover {
-      color: var(--color-blue);
-      translate: 0.5rem 0;
+      border-color: var(--color-blue);
     }
-  }
-
-  &__category {
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
   }
 }
 </style>

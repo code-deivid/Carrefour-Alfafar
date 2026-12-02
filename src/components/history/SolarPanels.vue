@@ -37,7 +37,7 @@ const formatNumber = useFormattedNumber()
 
 <style scoped lang="scss">
 .solar {
-  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
 
   &__panels {
     display: block;

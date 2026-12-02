@@ -1,18 +1,25 @@
 <script setup lang="ts">
-import { Search } from '@lucide/vue'
+import { X } from '@lucide/vue'
+import { computed } from 'vue'
 import PageHeading from '@/components/PageHeading.vue'
-import StoreRow from '@/components/StoreRow.vue'
+import StoreCard from '@/components/stores/StoreCard.vue'
+import StoreFilters from '@/components/stores/StoreFilters.vue'
 import { useFormattedDate } from '@/composables/useFormattedDate'
 import { useStoreFilters } from '@/composables/useStoreFilters'
 import { SCHEDULES_VERIFIED_ON } from '@/data/schedules'
-import { storeCategories, stores } from '@/data/stores'
-import type { StoreCategory } from '@/types'
+import { ANCHOR_STORE_ID, stores } from '@/data/stores'
 
-const { query, category, filteredStores, resetFilters } = useStoreFilters()
+const { query, category, filteredStores, hasFilters, resetFilters } = useStoreFilters()
 const formatDate = useFormattedDate()
 
-const countByCategory = (option: StoreCategory) =>
-  stores.filter((store) => store.category === option).length
+// Sin filtros, el hipermercado encabeza el directorio; el resto sigue en orden alfabético.
+const visibleStores = computed(() =>
+  hasFilters.value
+    ? filteredStores.value
+    : [...filteredStores.value].sort(
+        (a, b) => Number(b.id === ANCHOR_STORE_ID) - Number(a.id === ANCHOR_STORE_ID),
+      ),
+)
 </script>
 
 <template>
@@ -23,195 +30,128 @@ const countByCategory = (option: StoreCategory) =>
     />
 
     <div class="directory container">
-      <div class="directory__filters" role="search">
-        <label class="directory__label" for="store-search">{{ $t('stores.searchLabel') }}</label>
-        <div class="directory__search">
-          <Search class="directory__search-icon" aria-hidden="true" />
-          <input
-            id="store-search"
-            v-model="query"
-            class="directory__input"
-            type="search"
-            autocomplete="off"
-            :placeholder="$t('stores.searchPlaceholder')"
-          />
-        </div>
+      <StoreFilters v-model:query="query" v-model:category="category" />
 
-        <div class="directory__categories" role="group" :aria-label="$t('stores.filterLabel')">
-          <button
-            class="directory__category"
-            type="button"
-            :aria-pressed="category === null"
-            @click="category = null"
-          >
-            {{ $t('stores.all') }}
-            <span class="directory__total" aria-hidden="true">{{ stores.length }}</span>
+      <div class="directory__summary">
+        <p role="status">
+          <strong>{{ $t('stores.results', filteredStores.length) }}</strong>
+          <template v-if="category"> · {{ $t(`stores.categories.${category}`) }}</template>
+          <template v-if="query"> · «{{ query }}»</template>
+        </p>
+        <button v-if="hasFilters" class="directory__clear" type="button" @click="resetFilters">
+          <X aria-hidden="true" />
+          {{ $t('stores.reset') }}
+        </button>
+      </div>
+
+      <TransitionGroup
+        v-if="visibleStores.length > 0"
+        class="directory__grid"
+        name="store"
+        tag="ul"
+      >
+        <StoreCard
+          v-for="store in visibleStores"
+          :key="store.id"
+          :store="store"
+          :featured="!hasFilters && store.id === ANCHOR_STORE_ID"
+        />
+      </TransitionGroup>
+
+      <div v-else class="directory__empty">
+        <p class="directory__empty-title">{{ $t('stores.emptyTitle') }}</p>
+        <p>{{ $t('stores.emptyText') }}</p>
+        <div class="directory__empty-actions">
+          <button v-if="category && query" class="button" type="button" @click="category = null">
+            {{ $t('stores.searchEverywhere') }}
           </button>
           <button
-            v-for="option in storeCategories"
-            :key="option"
-            class="directory__category"
+            class="button"
+            :class="{ 'button--outline': category && query }"
             type="button"
-            :aria-pressed="category === option"
-            @click="category = option"
+            @click="resetFilters"
           >
-            {{ $t(`stores.categories.${option}`) }}
-            <span class="directory__total" aria-hidden="true">{{ countByCategory(option) }}</span>
+            {{ $t('stores.showAll') }}
           </button>
         </div>
       </div>
 
-      <div class="directory__results">
-        <p class="directory__count" role="status">
-          {{ $t('stores.results', filteredStores.length) }}
-        </p>
-
-        <TransitionGroup
-          v-if="filteredStores.length > 0"
-          class="directory__list"
-          name="store"
-          tag="ul"
-        >
-          <StoreRow v-for="store in filteredStores" :key="store.id" :store="store" />
-        </TransitionGroup>
-
-        <div v-else class="directory__empty">
-          <p class="directory__empty-title">{{ $t('stores.emptyTitle') }}</p>
-          <p>{{ $t('stores.emptyText') }}</p>
-          <button class="button" type="button" @click="resetFilters">
-            {{ $t('stores.reset') }}
-          </button>
-        </div>
-
-        <p class="directory__note">
-          {{ $t('stores.note', { date: formatDate(SCHEDULES_VERIFIED_ON) }) }}
-        </p>
-      </div>
+      <p class="directory__note">
+        {{ $t('stores.note', { date: formatDate(SCHEDULES_VERIFIED_ON) }) }}
+        {{ $t('stores.logoNote') }}
+      </p>
     </div>
   </div>
 </template>
 
 <style scoped lang="scss">
 .directory {
-  display: grid;
-  gap: var(--space-xl) clamp(2rem, 5vw, 5rem);
   padding-bottom: var(--space-section);
 
-  // La columna no debe ensancharse con la tira de categorías.
-  grid-template-columns: minmax(0, 1fr);
-
-  @include from('lg') {
-    grid-template-columns: 18rem minmax(0, 1fr);
-    align-items: start;
-  }
-
-  &__filters {
-    @include from('lg') {
-      position: sticky;
-      top: calc(var(--header-height) + var(--space-lg));
-    }
-  }
-
-  &__label {
-    display: block;
-    margin-bottom: var(--space-xs);
-    font-weight: 600;
-  }
-
-  &__search {
-    position: relative;
-  }
-
-  &__search-icon {
-    position: absolute;
-    top: 50%;
-    left: 1rem;
-    width: 1.25rem;
-    color: var(--color-blue);
-    transform: translateY(-50%);
-    pointer-events: none;
-  }
-
-  &__input {
-    width: 100%;
-    min-height: 3.375rem;
-    padding: 0 1rem 0 3rem;
-    border: 2px solid var(--color-navy);
-    border-radius: var(--radius);
-    background: var(--color-white);
-    caret-color: var(--color-red);
-
-    &::placeholder {
-      color: var(--color-text-muted);
-      opacity: 1;
-    }
-  }
-
-  &__categories {
+  &__summary {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: 0 var(--space-lg);
-    margin-top: var(--space-md);
+    min-height: 3rem;
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-sm);
 
-    @include from('lg') {
-      display: grid;
+    strong {
+      color: var(--color-navy);
+      font-weight: 700;
     }
   }
 
-  &__category {
-    display: flex;
-    gap: 0.4rem;
+  &__clear {
+    display: inline-flex;
     align-items: center;
+    gap: 0.4rem;
     min-height: 2.75rem;
     padding: 0;
     border: 0;
-    border-bottom: 2px solid transparent;
     background: none;
-    color: var(--color-text);
-    font-weight: 500;
-    text-align: left;
-    transition:
-      color 0.2s,
-      border-color 0.2s;
+    color: var(--color-red-dark);
+    font-weight: 650;
 
-    @include from('lg') {
-      justify-content: space-between;
-      border-bottom: 1px solid var(--color-border);
+    svg {
+      width: 1.125rem;
+      height: 1.125rem;
     }
 
     &:hover {
-      color: var(--color-blue);
-    }
-
-    &[aria-pressed='true'] {
-      border-color: var(--color-red);
-      color: var(--color-blue);
-      font-weight: 700;
-
-      @include from('lg') {
-        box-shadow: inset 0 -2px 0 var(--color-red);
-      }
+      text-decoration: underline;
+      text-underline-offset: 0.28em;
     }
   }
 
-  &__total {
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-    font-weight: 450;
-    font-variant-numeric: tabular-nums;
-  }
+  &__grid {
+    display: grid;
+    gap: var(--space-sm);
 
-  &__count {
-    padding-bottom: var(--space-sm);
-    border-bottom: 2px solid var(--color-navy);
-    font-weight: 600;
+    @include from('sm') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    @include from('md') {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @include from('xl') {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
   }
 
   &__empty {
     display: grid;
     justify-items: start;
-    gap: var(--space-sm);
-    padding-block: var(--space-2xl);
+    gap: var(--space-md);
+    padding: clamp(2rem, 1rem + 5vw, 5rem) clamp(1.25rem, 5vw, 4.5rem);
+    border-radius: var(--radius);
+    background: var(--color-surface);
   }
 
   &__empty-title {
@@ -224,15 +164,22 @@ const countByCategory = (option: StoreCategory) =>
     letter-spacing: -0.03em;
   }
 
+  &__empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-xs);
+  }
+
   &__note {
-    max-width: 65ch;
-    margin-top: var(--space-lg);
+    max-width: 75ch;
+    margin-top: var(--space-xl);
     color: var(--color-text-muted);
     font-size: var(--text-sm);
   }
 }
 
-// Al filtrar, las filas que quedan se recolocan con suavidad.
+// Al filtrar, las tarjetas que quedan se recolocan con suavidad.
 .store-move,
 .store-enter-active {
   transition:

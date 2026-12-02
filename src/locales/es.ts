@@ -138,6 +138,8 @@ const es = {
       'Antes de ser un hipermercado fue huerta. Esta es la historia del lugar, desde el aire año tras año.',
     yearsLabel: 'Años',
     sourcesLabel: 'Fuentes',
+    openingPhoto:
+      'El centro en el vuelo de 1997–98, la imagen más antigua de esta serie en la que ya aparece. CC BY 4.0 scne.es (IGN).',
     prologue: {
       title: 'Antes, la huerta',
       text: 'Arrastra la línea: a un lado, los campos del vuelo de 1956–57; al otro, el centro en 2024.',
@@ -168,7 +170,7 @@ const es = {
       },
       energy: {
         title: 'La energía de la cubierta',
-        text: 'También en 2025, Carrefour anuncia en Alfafar un sistema de baterías de {battery} kWh conectado a la planta fotovoltaica de la cubierta.',
+        text: 'También en 2025, Carrefour anuncia en Alfafar un sistema de baterías de {battery}\u00a0kWh conectado a la planta fotovoltaica de la cubierta.',
       },
       fiftyYears: {
         title: 'Cincuenta años',
@@ -204,19 +206,22 @@ const es = {
 
   stores: {
     title: 'Tiendas',
-    intro: '{count} establecimientos, con el horario que publica cada ficha oficial.',
+    intro: '{count} establecimientos, del hipermercado a la óptica, en un mismo directorio.',
     searchLabel: 'Buscar por nombre',
-    searchPlaceholder: 'Por ejemplo, Conforama',
+    searchPlaceholder: 'Busca una tienda',
     filterLabel: 'Filtrar por categoría',
     all: 'Todas',
     results: 'Ningún establecimiento | 1 establecimiento | {count} establecimientos',
-    emptyTitle: 'No hay ninguna tienda con esos criterios.',
+    emptyTitle: 'Ninguna tienda coincide con tu búsqueda.',
     emptyText: 'Prueba con otro nombre o quita los filtros.',
-    reset: 'Quitar filtros',
+    reset: 'Limpiar filtros',
+    showAll: 'Ver todas las tiendas',
+    searchEverywhere: 'Buscar en todas las categorías',
+    logoNote:
+      'Los logotipos pertenecen a sus titulares; si no hay uno de uso libre, se muestra el nombre.',
     officialPage: 'Ficha oficial',
     website: 'Web',
-    hoursUnknown: 'Horario no publicado en su ficha',
-    note: 'Horarios copiados de la ficha oficial de cada establecimiento el {date}. Los domingos y festivos pueden variar.',
+    note: 'Horarios copiados de la ficha oficial de cada establecimiento el {date}; si no aparecen, es que la ficha no los publica. Los domingos y festivos pueden variar.',
     categories: {
       food: 'Alimentación',
       fashion: 'Moda y complementos',
@@ -228,8 +233,8 @@ const es = {
       services: 'Servicios',
     },
     days: {
-      mondayToSaturday: 'Lunes a sábado',
-      mondayToFriday: 'Lunes a viernes',
+      mondayToSaturday: 'Lun. a sáb.',
+      mondayToFriday: 'Lun. a vie.',
       saturday: 'Sábado',
     },
   },
