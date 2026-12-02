@@ -80,7 +80,7 @@ const informationSources = [...sources, ...scheduleSources]
     <div class="footer__legal">
       <div class="footer__legal-inner container">
         <p class="footer__disclaimer">{{ $t('site.disclaimer') }}</p>
-        <i18n-t keypath="footer.credits" tag="p">
+        <i18n-t scope="global" keypath="footer.credits" tag="p">
           <template #author>
             <ExternalLink class="footer__author" :href="author.url" hide-icon>
               {{ author.name }}

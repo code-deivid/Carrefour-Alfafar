@@ -6,7 +6,7 @@ Vue 3, TypeScript, Vite, Vue Router, Vue I18n y SCSS. Sin backend.
 
 ## Uso
 
-Requiere Node 22.13 o posterior de la rama 22, Node 24, o Node 26 en adelante.
+Requiere Node 22.22 o posterior de la rama 22, o Node 24.11 en adelante (incluido Node 26). Es el mínimo que piden las dependencias del `package-lock.json`: `chokidar` 6 exige Node ≥ 22.22 y `ast-walker-scope` (de Vue Router), `^22.18 || >=24.11`.
 
 ```bash
 npm install
@@ -45,7 +45,7 @@ npm run test:e2e     # Playwright
 
 **Descripción de una tienda.** En `src/data/storeDescriptions.ts`, en castellano y valenciano, con la misma estructura en los dos idiomas (un texto es un párrafo; un array, una lista).
 
-**Fotografía de un local.** Guarda `src/assets/store-photos/<id>.webp` (3:2, 1600 × 1067 px) y aparece en su ficha; sin archivo se muestra un hueco con el logotipo. También puedes dejar el original en `media/originals/store-photos/<id>.jpg` y ejecutar `npm run images:stores`, que lo recorta y lo convierte. Si la licencia exige atribución, añade el pie y el crédito en `photoDetails` de `src/data/storePhotos.ts`.
+**Fotografía de un local.** Guarda `src/assets/store-photos/<id>.webp` (apaisada o casi cuadrada, unos 1000 px de ancho y menos de 150 KB) y aparece en su ficha, recortada en 3:2 (4:3 en móvil); sin archivo se muestra un hueco con el logotipo. Si el rótulo queda fuera del recorte, ajusta su encuadre en `photoPositions` de `src/data/storePhotos.ts`. Si la licencia exige atribución, añade pie y crédito en `photoAttributions` junto con el SHA-256 del archivo (`sha256sum archivo.webp`, los 12 primeros caracteres). `npm run images:stores` sigue disponible para convertir originales de `media/originals/store-photos`.
 
 **Cambiar horarios.** En `src/data/schedules.ts`: `areaSchedules`, `specialDays` (por orden de fecha) y `SCHEDULES_VERIFIED_ON`. Amplía `SCHEDULE_COVERAGE` al añadir días; fuera de ese tramo no se afirma que esté abierto.
 

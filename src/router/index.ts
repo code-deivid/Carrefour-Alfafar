@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { routes } from './routes'
+import { installRouteGuards, routes } from './routes'
 
 export type { PageKey } from './routes'
 
@@ -31,3 +31,5 @@ export const router = createRouter({
     return { top: 0, behavior: 'instant' }
   },
 })
+
+installRouteGuards(router)

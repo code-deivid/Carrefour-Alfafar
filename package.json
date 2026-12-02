@@ -6,7 +6,7 @@
   "description": "Propuesta conceptual independiente de la web de Carrefour Alfafar",
   "author": "code-deivid",
   "engines": {
-    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
+    "node": "^22.22.0 || >=24.11.0"
   },
   "scripts": {
     "dev": "vite",

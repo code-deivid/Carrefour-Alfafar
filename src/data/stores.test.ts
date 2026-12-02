@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { storeDescriptions } from './storeDescriptions'
 import { getStoreLogo } from './storeLogos'
-import { getStorePhoto } from './storePhotos'
 import { getRelatedStores, getStoreById, storeCategories, stores } from './stores'
 
 const ids = stores.map(({ id }) => id)
@@ -61,11 +60,6 @@ describe('datos de las tiendas', () => {
         blocks.map((block) => (Array.isArray(block) ? block.length : 'p'))
       expect(shape(description.ca), id).toEqual(shape(description.es))
     }
-  })
-
-  it('las fotos solo se asocian a tiendas existentes', () => {
-    expect(getStorePhoto('hipermercado-carrefour')?.credit).toBeDefined()
-    expect(getStorePhoto('belros')).toBeUndefined()
   })
 })
 

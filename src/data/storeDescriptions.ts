@@ -161,10 +161,10 @@ export const storeDescriptions: Partial<Record<string, StoreDescription>> = {
   },
   'joyeria-feli-fashion': {
     es: [
-      'Joyería y relojería de venta al detalle: marcas de joyería en oro y de playa, relojes actuales y de moda y un amplio surtido en oro y plata. Trabaja con Pandora, Swarovski, UNOde50, Thomas Sabo, Tommy Hilfiger, Boss, Ferrari, Lacoste, Guess, Casio, Swiss Military, Viceroy, Mark Maddox, Bering, Daniel Wellington, Polo, Nautica, Lola & Grace y Pertegaz.',
+      'Joyería y relojería de venta al detalle, con un amplio surtido de joyas en oro y plata y relojes de moda. Trabaja con Pandora, Swarovski, UNOde50, Thomas Sabo, Tommy Hilfiger, Boss, Ferrari, Lacoste, Guess, Casio, Swiss Military, Viceroy, Mark Maddox, Bering, Daniel Wellington, Polo, Nautica, Lola & Grace y Pertegaz.',
     ],
     ca: [
-      'Joieria i rellotgeria de venda al detall: marques de joieria en or i de platja, rellotges actuals i de moda i un ampli assortiment en or i plata. Treballa amb Pandora, Swarovski, UNOde50, Thomas Sabo, Tommy Hilfiger, Boss, Ferrari, Lacoste, Guess, Casio, Swiss Military, Viceroy, Mark Maddox, Bering, Daniel Wellington, Polo, Nautica, Lola & Grace i Pertegaz.',
+      'Joieria i rellotgeria de venda al detall, amb un ampli assortiment de joies en or i plata i rellotges de moda. Treballa amb Pandora, Swarovski, UNOde50, Thomas Sabo, Tommy Hilfiger, Boss, Ferrari, Lacoste, Guess, Casio, Swiss Military, Viceroy, Mark Maddox, Bering, Daniel Wellington, Polo, Nautica, Lola & Grace i Pertegaz.',
     ],
   },
   liaopastel: {

@@ -12,7 +12,7 @@ const formatNumber = useFormattedNumber()
     <!-- Las cifras van dentro de frases para que siempre lleven su año. -->
     <div class="figures">
       <h3 class="visually-hidden">{{ $t('history.figures.title') }}</h3>
-      <i18n-t class="figures__lead" keypath="history.figures.store" tag="p">
+      <i18n-t class="figures__lead" scope="global" keypath="history.figures.store" tag="p">
         <template #staff>
           <strong>{{ figures2016.storeStaff }}</strong>
         </template>
@@ -21,7 +21,7 @@ const formatNumber = useFormattedNumber()
         </template>
       </i18n-t>
       <div class="figures__details">
-        <i18n-t keypath="history.figures.region" tag="p">
+        <i18n-t scope="global" keypath="history.figures.region" tag="p">
           <template #regional>
             <strong>{{ formatNumber(figures2016.regionalStaff) }}</strong>
           </template>
@@ -29,7 +29,7 @@ const formatNumber = useFormattedNumber()
             <strong>{{ figures2016.foundingStaff }}</strong>
           </template>
         </i18n-t>
-        <i18n-t keypath="history.figures.suppliers" tag="p">
+        <i18n-t scope="global" keypath="history.figures.suppliers" tag="p">
           <template #suppliers>
             <strong>{{ figures2016.valencianSuppliers }}</strong>
           </template>

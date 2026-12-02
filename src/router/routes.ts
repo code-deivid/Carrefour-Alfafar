@@ -1,4 +1,4 @@
-import type { RouteRecordRaw } from 'vue-router'
+import type { NavigationGuardWithThis, RouteRecordRaw, Router } from 'vue-router'
 import { getStoreById } from '@/data/stores'
 import HomeView from '@/views/HomeView.vue'
 
@@ -40,16 +40,6 @@ export const routes: RouteRecordRaw[] = [
     name: 'storeDetail',
     component: () => import('@/views/StoreDetailView.vue'),
     meta: { page: 'storeDetail' },
-    // Un slug que no existe muestra la página 404 sin cambiar la dirección.
-    beforeEnter: (to) =>
-      getStoreById(String(to.params.slug))
-        ? true
-        : {
-            name: 'notFound',
-            params: { pathMatch: to.path.slice(1).split('/') },
-            query: to.query,
-            hash: to.hash,
-          },
   },
   {
     path: '/servicios',
@@ -76,3 +66,25 @@ export const routes: RouteRecordRaw[] = [
     meta: { page: 'notFound' },
   },
 ]
+
+/**
+ * Un slug que no existe muestra la página 404 sin cambiar la dirección.
+ *
+ * Es un guard global y no un `beforeEnter`: este último no se repite cuando solo cambia
+ * el parámetro (de /tiendas/belros a /tiendas/no-existe, por ejemplo) y la ficha se
+ * quedaría sin tienda.
+ */
+export const redirectUnknownStore: NavigationGuardWithThis<undefined> = (to) => {
+  if (to.name !== 'storeDetail' || getStoreById(String(to.params.slug))) return true
+  return {
+    name: 'notFound',
+    params: { pathMatch: to.path.slice(1).split('/') },
+    query: to.query,
+    hash: to.hash,
+  }
+}
+
+/** Guards que necesita cualquier router creado con estas rutas (la web y las pruebas). */
+export function installRouteGuards(router: Router) {
+  router.beforeEach(redirectUnknownStore)
+}

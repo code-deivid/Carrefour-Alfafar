@@ -12,24 +12,25 @@ import { storeDescriptions } from '@/data/storeDescriptions'
 import { getStoreLogo } from '@/data/storeLogos'
 import { getStorePhoto } from '@/data/storePhotos'
 import { getOfficialStoreUrl, getRelatedStores, getStoreById, stores } from '@/data/stores'
-import type { Store } from '@/types'
+import NotFoundView from '@/views/NotFoundView.vue'
 
 const route = useRoute()
 const localize = useLocalized()
 
-// El router solo llega aquí con un slug válido (si no, muestra la 404).
-const store = computed(() => getStoreById(String(route.params.slug)) as Store)
-const logo = computed(() => getStoreLogo(store.value.id))
-const photo = computed(() => getStorePhoto(store.value.id))
+// El router ya manda los slugs desconocidos a la 404 (`redirectUnknownStore`); si aun así
+// llegara uno, la vista muestra la 404 en lugar de fallar.
+const store = computed(() => getStoreById(String(route.params.slug)))
+const logo = computed(() => store.value && getStoreLogo(store.value.id))
+const photo = computed(() => store.value && getStorePhoto(store.value.id))
 const description = computed(() => {
-  const text = storeDescriptions[store.value.id]
+  const text = store.value && storeDescriptions[store.value.id]
   return text ? localize(text) : undefined
 })
-const relatedStores = computed(() => getRelatedStores(store.value))
+const relatedStores = computed(() => (store.value ? getRelatedStores(store.value) : []))
 </script>
 
 <template>
-  <article class="detail">
+  <article v-if="store" class="detail">
     <div class="detail__top container">
       <nav class="crumbs" :aria-label="$t('storeDetail.breadcrumb')">
         <ol class="crumbs__list">
@@ -66,14 +67,15 @@ const relatedStores = computed(() => getRelatedStores(store.value))
 
     <div class="detail__body container" :class="{ 'detail__body--no-about': !description }">
       <figure class="detail__photo">
-        <!-- Ancho y alto fijos: el hueco está reservado antes de que llegue la foto. -->
+        <!-- El CSS fija la proporción: el hueco está reservado antes de que llegue la foto. -->
         <img
           v-if="photo"
           class="detail__image"
           :src="photo.src"
           :alt="photo.alt ? localize(photo.alt) : $t('storeDetail.photoAlt', { name: store.name })"
-          width="1600"
-          height="1067"
+          :style="photo.position && { objectPosition: photo.position }"
+          width="1000"
+          height="667"
           fetchpriority="high"
         />
         <div v-else class="detail__placeholder">
@@ -138,6 +140,7 @@ const relatedStores = computed(() => getRelatedStores(store.value))
       </ul>
     </section>
   </article>
+  <NotFoundView v-else />
 </template>
 
 <style scoped lang="scss">
@@ -283,6 +286,9 @@ const relatedStores = computed(() => getRelatedStores(store.value))
 
     @include from('lg') {
       grid-template-columns: minmax(0, 1.55fr) minmax(20rem, 1fr);
+      // Si la columna lateral es más alta, el espacio sobrante va debajo de la descripción
+      // y no entre la foto y el texto.
+      grid-template-rows: auto 1fr;
       grid-template-areas:
         'photo aside'
         'about aside';
@@ -292,6 +298,7 @@ const relatedStores = computed(() => getRelatedStores(store.value))
 
     &--no-about {
       @include from('lg') {
+        grid-template-rows: auto;
         grid-template-areas: 'photo aside';
       }
     }

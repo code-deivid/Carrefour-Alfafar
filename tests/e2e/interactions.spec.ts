@@ -1,3 +1,4 @@
+import type { App } from 'vue'
 import { expect, test } from '@playwright/test'
 
 const MOBILE = { width: 390, height: 844 }
@@ -330,8 +331,48 @@ test.describe('fichas de tienda', () => {
     await page.goto('/tiendas/nm-complementos')
     await expect(page.locator('.contact')).toContainText('no publica datos de contacto')
     await expect(page.locator('.detail__about')).toHaveCount(0)
-    await expect(page.locator('.detail__placeholder')).toBeVisible()
     await expect(page.locator('.schedule')).toContainText('No publicado')
+  })
+
+  test('las 37 fichas muestran su foto y su logotipo, sin créditos heredados', async ({ page }) => {
+    await page.goto('/tiendas')
+    const hrefs = await page
+      .locator('.store__link')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))
+    expect(hrefs).toHaveLength(37)
+
+    for (const href of hrefs) {
+      const id = href.split('/').pop() ?? ''
+      await page.goto(href)
+      const photo = page.locator('.detail__image')
+      await expect(photo, id).toHaveAttribute('src', new RegExp(`/${id}[-.]`))
+      await expect
+        .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth), { message: id })
+        .toBeGreaterThan(0)
+      await expect
+        .poll(
+          () =>
+            page.locator('.detail__logo img').evaluate((img: HTMLImageElement) => img.naturalWidth),
+          { message: id },
+        )
+        .toBeGreaterThan(0)
+      // Las fotos aportadas no tienen autor ni fecha documentados: no llevan pie.
+      await expect(page.locator('.detail__caption'), id).toHaveCount(0)
+    }
+  })
+
+  test('navegar dentro de la web a una tienda inexistente muestra la 404', async ({ page }) => {
+    await page.goto('/tiendas/belros')
+    await expect(page.locator('h1')).toHaveText('Belros')
+    // Solo cambia el parámetro de la misma ruta, como haría un enlace interno.
+    await page.evaluate(() => {
+      type AppElement = HTMLElement & { __vue_app__?: App }
+      const app = document.querySelector<AppElement>('#app')?.__vue_app__
+      return app?.config.globalProperties.$router.push('/tiendas/no-existe')
+    })
+    await expect(page).toHaveURL('/tiendas/no-existe')
+    await expect(page).toHaveTitle(/Página no encontrada/)
+    await expect(page.locator('h1')).toHaveText('Esta página no está en el directorio')
   })
 
   test('cambiar de idioma mantiene la tienda', async ({ page }) => {
